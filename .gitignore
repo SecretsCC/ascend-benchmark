@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+node_modules/
+*.log
+*.lock
+*.o
+*.elf
+ascend950dt_microbench/runs/
+ascend950dt_microbench/diagram/preview.png
+megamoe_4p_prefill/results/

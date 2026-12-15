@@ -1,0 +1,22 @@
+{
+  "tokens": [
+    2048,
+    4096,
+    8192
+  ],
+  "hidden": 4096,
+  "intermediate": 1024,
+  "experts": 64,
+  "topk": 8,
+  "warmup": 10,
+  "iters": 30,
+  "rounds": 6,
+  "seed": 20261215,
+  "torch": "2.10.0+cpu",
+  "torch_npu": "2.10.0.post7",
+  "device": "Ascend950DT_9582",
+  "precision": "A8W8-FP E5M2",
+  "world": 4,
+  "cann": "9.3.0-beta.1",
+  "operator": "cann_ops_transformer.ops.mega_moe"
+}
