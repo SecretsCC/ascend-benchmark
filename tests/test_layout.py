@@ -36,6 +36,10 @@ class LayoutTests(unittest.TestCase):
                 self.assertTrue((work / 'README.md').is_file())
                 for script in bench.SUITES[name]['offline']:
                     self.assertTrue((work / script).is_file())
+                for file in bench.SUITES[name].get('inputs', []):
+                    self.assertTrue((work / file).is_file())
+                for file in bench.SUITES[name].get('evidence_inputs', []):
+                    self.assertFalse((work / file).exists())
                 if name in ('core', 'pipeline', 'moe_components'):
                     self.assertTrue((work / 'idle.py').is_file())
                     self.assertTrue((work / 'env.sh').is_file())

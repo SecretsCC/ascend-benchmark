@@ -57,6 +57,17 @@
       "timing": "NPU Event，每轮取最慢 rank，再取六轮中位数",
       "metrics": ["us", "tokens/s", "speedup", "latency_drop_pct"],
       "offline": ["check_samples.py"]
+    },
+    "moe_projection": {
+      "title": "V4.1 Flash 投影、均匀专家 GMM 与单卡搬运对照",
+      "source": "operators/moe_projection",
+      "cann": "9.3.0 B066",
+      "devices": [1],
+      "timing": "七轮 Event 中位数，四项流水对照按循环长度拟合",
+      "metrics": ["us", "TFLOPS", "B/cycle", "cycles/step", "GB/s"],
+      "inputs": ["pilot.json"],
+      "evidence_inputs": ["build.txt", "device.txt", "occupancy.jsonl", "raw.sha256", "sources.sha256"],
+      "offline": ["anchor.py", "analyze.py", "derive.py", "plot_bandwidth.py"]
     }
   }
 }

@@ -2,7 +2,7 @@
 
 这个仓库为昇腾 950DT 算子开发提供可复算的性能基线。我们希望开发者和代码生成工具能用同一组证据回答三个问题：一个算子在目标形状下能跑多快，时间花在哪里，改动后是否更快且结果正确。
 
-目前已测 **Ascend 950DT 9582 的单卡和同机多卡**。可用的工具包括 MMAD 周期模型、跨卡 MTE 估时和六组离线复算。跨机、跨框、Attention 以及自动生成算子的评测流程列在[路线图](ROADMAP.md)中。
+目前已测 **Ascend 950DT 9582 的单卡和同机多卡**。可用的工具包括 MMAD 周期模型、跨卡 MTE 估时和离线复算工具。跨机、跨框、Attention 以及自动生成算子的评测流程列在[路线图](ROADMAP.md)中。
 
 [开发指南](CONTRIBUTING.md) · [数据目录与版本](datasets/README.md) · [算子候选清单](operators/coverage.csv) · [旧路径对照](datasets/legacy_paths.csv)
 
@@ -17,7 +17,7 @@ python3 bench.py reproduce pipeline
 python3 communication/mte/model.py read 8192 8 16
 ```
 
-第三条命令从原始计时复算 369 组拟合和九条片上搬运通路，第四条估算 8 个 AIV 各读 16 个 8 KiB 包的耗时。用 `python3 bench.py reproduce` 核对全部六组。加 `--keep` 将副本和结果保存在 `runs/`。
+第三条命令从原始计时复算 369 组拟合和九条片上搬运通路，第四条估算 8 个 AIV 各读 16 个 8 KiB 包的耗时。用 `python3 bench.py reproduce` 核对全部基线。加 `--keep` 将副本和结果保存在 `runs/`。
 
 ## 按问题找实验
 
@@ -28,6 +28,7 @@ python3 communication/mte/model.py read 8192 8 16
 | 访问远端 GM 需要多少个 AIV？ | [mte · 同机直接读写](communication/mte/README.md) | [饱和点](datasets/950dt-9582/mte/derived/saturation.csv) · [预测误差](datasets/950dt-9582/mte/derived/errors.csv) |
 | 路由热点如何影响最慢 rank？ | [hccl · 四卡 AllToAllV](communication/hccl/README.md) | [通信与计算重叠](datasets/950dt-9582/hccl/derived/communication.csv) |
 | 专家行数、激活和量化各自如何影响耗时？ | [moe_components · 单卡分阶段](operators/moe_components/README.md) | [GMM](datasets/950dt-9582/moe_components/raw/gmm.csv) · [激活与重排](datasets/950dt-9582/moe_components/raw/components.csv) |
+| 专家行数怎样影响 GMM？多大载荷能接近流式带宽上限？ | [moe_projection · 单卡形状对照](operators/moe_projection/README.md) | [23 个先导结果](operators/moe_projection/REPORT.md) · [搬运曲线](datasets/950dt-9582/moe_projection/derived/bandwidth.svg) |
 | Combine 去重能否降低融合算子时延？ | [mega_moe · 四卡 Prefill](operators/mega_moe/README.md) | [分卡计时](datasets/950dt-9582/mega_moe/raw/raw.csv) · [时延与精度](datasets/950dt-9582/mega_moe/derived/summary.csv) |
 
 下载 [片上流水与 HCCL 图表](microbench/pipeline/950DT.html) 和 [MTE 带宽图表](communication/mte/950DT_MTE.html) 后可离线交互。真实设备复测见表内各组说明，先确认目标设备、CANN 版本和测试范围。

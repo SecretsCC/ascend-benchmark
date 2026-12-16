@@ -1,0 +1,22 @@
+{
+  "result": "completed",
+  "base_commit": "88e904f8de3a8d5597ff684e6cf69f098367fde3",
+  "plan_sha256": "977f0215053a3f37089b786ef43765d306da6469814cb7a6ee8db084646f9579",
+  "physical_card": 6,
+  "start": "2026-12-16T17:51:27+08:00",
+  "end": "2026-12-16T17:54:03+08:00",
+  "device": "Ascend950DT_9582",
+  "build": "V100R001C13B066",
+  "torch": "2.12.0+cpu",
+  "torch_npu": "2.12.0.post2",
+  "case_count": 23,
+  "anchor_max_abs_delta_pct": 0.07256477777454196,
+  "max_relative_mad_pct": 0.39918155463084615,
+  "copy_sample_max_GBps": 3310.34931313196,
+  "copy_candidate_plateau_GBps": 3213.8555093552122,
+  "copy_spread_pct": 11.468057163759925,
+  "copy_plateau_confirmed": false,
+  "first_measured_payload_at_95pct_of_sample_max_B": 67108864,
+  "gmm_16_to_128_latency_ratio": 1.3615304726453659,
+  "gmm_16_to_128_throughput_ratio": 5.8757406908833385
+}

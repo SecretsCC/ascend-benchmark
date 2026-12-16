@@ -4,7 +4,7 @@
 
 ## 现在能用什么
 
-- [六组基线](datasets/catalog.json)覆盖单卡和同机多卡。原始记录可校验，派生指标可离线核对。
+- [已归档基线](datasets/catalog.json)覆盖单卡和同机多卡。原始记录可校验，派生指标可离线核对。
 - [MMAD 模型](microbench/core/check_model.py)描述对齐、L0 常驻、同一目标连续累加的稳态成本。[MTE 模型](communication/mte/model.py)覆盖同机单对端及均衡的一对三场景。两者都需要单独验证外推范围。
 - [候选算子清单](operators/README.md)用于排期。目录数量包含版本和反向入口，不能用作已测算子数。
 

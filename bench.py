@@ -32,7 +32,10 @@ def verify():
         src = ROOT / spec['source']
         if not any((DATA / key / 'raw').glob('*.csv')):
             raise ValueError(f'{key}: missing raw CSV')
-        for file in ['README.md', *spec['offline']]:
+        for name in spec.get('evidence_inputs', []):
+            if not (DATA / key / 'evidence' / name).is_file():
+                raise ValueError(f'{key}: missing evidence {name}')
+        for file in ['README.md', *spec['offline'], *spec.get('inputs', [])]:
             if not (src / file).is_file():
                 raise ValueError(f'{key}: missing {file}')
         for item in src.iterdir():
@@ -48,7 +51,11 @@ def verify():
 
 def stage(key, work):
     # Copy only suite inputs. Dereference shared scripts so runs are portable.
-    for path in (ROOT / SUITES[key]['source']).iterdir():
+    spec = SUITES[key]
+    src = ROOT / spec['source']
+    for name in spec.get('inputs', []):
+        shutil.copy2(src / name, work / name)
+    for path in src.iterdir():
         if path.is_file() and path.suffix in {'.asc', '.cpp', '.py', '.sh', '.html', '.md'}:
             shutil.copy2(path, work / path.name)
 
@@ -73,6 +80,8 @@ def compare_table(baseline, result):
 def reproduce(key, work):
     stage(key, work)
     baseline = DATA / key
+    for name in SUITES[key].get('evidence_inputs', []):
+        shutil.copy2(baseline / 'evidence' / name, work / name)
     for src in (baseline / 'raw').glob('*.csv'):
         shutil.copy2(src, work / src.name)
     if key == 'mega_moe':

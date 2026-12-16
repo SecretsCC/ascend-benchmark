@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="464" viewBox="0 0 1040 464" role="img" aria-labelledby="title desc">
+<title id="title">昇腾 950DT 单卡轮换 Copy 实测带宽</title>
+<desc id="desc">横轴为对数刻度。每个点为七轮中位数，竖线为全距，虚线为样本最高值的百分之九十五。</desc>
+<rect width="1040" height="464" rx="10" fill="#ffffff"/>
+<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,sans-serif" fill="#13283f">
+<text x="38.00" y="39.00" font-size="24" text-anchor="start" font-weight="650" fill="#223e55">昇腾 950DT   /   单卡轮换 Copy</text>
+<text x="38.00" y="67.00" font-size="16" text-anchor="start" font-weight="400" fill="#223e55">GM → UB → GM     ·     64 AIV     ·     一读一写合计 GB/s     ·     七轮中位数与全距</text>
+<line x1="88.00" y1="375.00" x2="971.00" y2="375.00" stroke="#d8e0e5" stroke-width="1" />
+<text x="72.00" y="380.00" font-size="14" text-anchor="end" font-weight="400" fill="#223e55">0</text>
+<line x1="88.00" y1="335.00" x2="971.00" y2="335.00" stroke="#d8e0e5" stroke-width="1" />
+<text x="72.00" y="340.00" font-size="14" text-anchor="end" font-weight="400" fill="#223e55">500</text>
+<line x1="88.00" y1="295.00" x2="971.00" y2="295.00" stroke="#d8e0e5" stroke-width="1" />
+<text x="72.00" y="300.00" font-size="14" text-anchor="end" font-weight="400" fill="#223e55">1000</text>
+<line x1="88.00" y1="255.00" x2="971.00" y2="255.00" stroke="#d8e0e5" stroke-width="1" />
+<text x="72.00" y="260.00" font-size="14" text-anchor="end" font-weight="400" fill="#223e55">1500</text>
+<line x1="88.00" y1="215.00" x2="971.00" y2="215.00" stroke="#d8e0e5" stroke-width="1" />
+<text x="72.00" y="220.00" font-size="14" text-anchor="end" font-weight="400" fill="#223e55">2000</text>
+<line x1="88.00" y1="175.00" x2="971.00" y2="175.00" stroke="#d8e0e5" stroke-width="1" />
+<text x="72.00" y="180.00" font-size="14" text-anchor="end" font-weight="400" fill="#223e55">2500</text>
+<line x1="88.00" y1="135.00" x2="971.00" y2="135.00" stroke="#d8e0e5" stroke-width="1" />
+<text x="72.00" y="140.00" font-size="14" text-anchor="end" font-weight="400" fill="#223e55">3000</text>
+<line x1="88.00" y1="95.00" x2="971.00" y2="95.00" stroke="#d8e0e5" stroke-width="1" />
+<text x="72.00" y="100.00" font-size="14" text-anchor="end" font-weight="400" fill="#223e55">3500</text>
+<line x1="88.00" y1="123.41" x2="971.00" y2="123.41" stroke="#ad6223" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="117.00" y="115.41" font-size="15" text-anchor="start" font-weight="550" fill="#99501b">本轮最高值的 95%   ·   3,145 GB/s</text>
+<line x1="100.00" y1="372.30" x2="364.00" y2="337.84" stroke="#04766e" stroke-width="3" />
+<line x1="364.00" y1="337.84" x2="628.00" y2="139.66" stroke="#04766e" stroke-width="3" />
+<line x1="628.00" y1="139.66" x2="760.00" y2="121.66" stroke="#04766e" stroke-width="3" />
+<line x1="760.00" y1="121.66" x2="826.00" y2="114.12" stroke="#04766e" stroke-width="3" />
+<line x1="826.00" y1="114.12" x2="958.00" y2="110.17" stroke="#04766e" stroke-width="3" />
+<line x1="100.00" y1="375.00" x2="100.00" y2="381.00" stroke="#6a8191" stroke-width="1" />
+<text x="100.00" y="402.00" font-size="15" text-anchor="middle" font-weight="400" fill="#223e55">64 KiB</text>
+<circle cx="100.0" cy="372.3040261283807" r="5.4" fill="#04766e"/>
+<line x1="100.00" y1="372.30" x2="100.00" y2="372.31" stroke="#193b50" stroke-width="2" />
+<text x="100.00" y="359.30" font-size="16" text-anchor="middle" font-weight="650" fill="#075e58">33.7</text>
+<line x1="364.00" y1="375.00" x2="364.00" y2="381.00" stroke="#6a8191" stroke-width="1" />
+<text x="364.00" y="402.00" font-size="15" text-anchor="middle" font-weight="400" fill="#223e55">1 MiB</text>
+<circle cx="364.0" cy="337.8382198567844" r="5.4" fill="#04766e"/>
+<line x1="364.00" y1="337.63" x2="364.00" y2="337.98" stroke="#193b50" stroke-width="2" />
+<text x="364.00" y="324.84" font-size="16" text-anchor="middle" font-weight="650" fill="#075e58">464.5</text>
+<line x1="628.00" y1="375.00" x2="628.00" y2="381.00" stroke="#6a8191" stroke-width="1" />
+<text x="628.00" y="402.00" font-size="15" text-anchor="middle" font-weight="400" fill="#223e55">16 MiB</text>
+<circle cx="628.0" cy="139.65739790732346" r="5.4" fill="#04766e"/>
+<line x1="628.00" y1="138.28" x2="628.00" y2="141.54" stroke="#193b50" stroke-width="2" />
+<text x="628.00" y="162.66" font-size="16" text-anchor="middle" font-weight="650" fill="#075e58">2,941.8</text>
+<line x1="760.00" y1="375.00" x2="760.00" y2="381.00" stroke="#6a8191" stroke-width="1" />
+<text x="760.00" y="402.00" font-size="15" text-anchor="middle" font-weight="400" fill="#223e55">64 MiB</text>
+<circle cx="760.0" cy="121.66141459570477" r="5.4" fill="#04766e"/>
+<line x1="760.00" y1="121.26" x2="760.00" y2="128.66" stroke="#193b50" stroke-width="2" />
+<text x="760.00" y="108.66" font-size="16" text-anchor="middle" font-weight="650" fill="#075e58">3,166.7</text>
+<line x1="826.00" y1="375.00" x2="826.00" y2="381.00" stroke="#6a8191" stroke-width="1" />
+<text x="826.00" y="402.00" font-size="15" text-anchor="middle" font-weight="400" fill="#223e55">128 MiB</text>
+<circle cx="826.0" cy="114.12170390746121" r="5.4" fill="#04766e"/>
+<line x1="826.00" y1="113.45" x2="826.00" y2="115.86" stroke="#193b50" stroke-width="2" />
+<text x="826.00" y="101.12" font-size="16" text-anchor="middle" font-weight="650" fill="#075e58">3,261.0</text>
+<line x1="958.00" y1="375.00" x2="958.00" y2="381.00" stroke="#6a8191" stroke-width="1" />
+<text x="958.00" y="402.00" font-size="15" text-anchor="middle" font-weight="400" fill="#223e55">512 MiB</text>
+<circle cx="958.0" cy="110.17205494944318" r="5.4" fill="#04766e"/>
+<line x1="958.00" y1="109.93" x2="958.00" y2="110.78" stroke="#193b50" stroke-width="2" />
+<text x="958.00" y="97.17" font-size="16" text-anchor="middle" font-weight="650" fill="#075e58">3,310.3</text>
+<text x="530.00" y="439.00" font-size="15" text-anchor="middle" font-weight="400" fill="#223e55">单次输入载荷（log₂ 刻度）    ·    折线仅连接实测点</text>
+</g></svg>
