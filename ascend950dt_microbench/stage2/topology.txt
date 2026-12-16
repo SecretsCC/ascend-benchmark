@@ -1,0 +1,9 @@
+	   NPU0       NPU1       NPU2       NPU3       NPU4       NPU5       NPU6       NPU7       
+NPU0       X          UB         UB         UB         UB         UB         UB         UB  
+NPU1       UB         X          UB         UB         UB         UB         UB         UB  
+NPU2       UB         UB         X          UB         UB         UB         UB         UB  
+NPU3       UB         UB         UB         X          UB         UB         UB         UB  
+NPU4       UB         UB         UB         UB         X          UB         UB         UB  
+NPU5       UB         UB         UB         UB         UB         X          UB         UB  
+NPU6       UB         UB         UB         UB         UB         UB         X          UB  
+NPU7       UB         UB         UB         UB         UB         UB         UB         X   

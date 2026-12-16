@@ -27,3 +27,18 @@ CANN 9.3.0-beta.1，EP=4，隐藏维度 4096，中间维度 1024，64 个专家�
 [四卡测试说明](megamoe_4p_prefill/README.md) · [原始时延](megamoe_4p_prefill/measurements/raw.csv) · [汇总与精度](megamoe_4p_prefill/measurements/summary.csv)
 
 两套用例分别在各自的目录下执行 `bash run.sh --check-only` 检查空闲设备，执行 `bash run.sh` 复测。运行前请按对应说明加载 CANN 和 Python 环境。
+
+## 单卡流水与跨卡通信补测
+
+两组补测使用 CANN 9.3.0 B066。单卡微基准、HCCL 通信和直接 MTE 搬运各自独立计时，不能直接将其加速比套用于上面的 MegaMoE 整算子。
+
+| 专题 | 测量结果 | 数据与工具 |
+|---|---|---|
+| [Cube、Vector 与 MegaMoE 分阶段测试](ascend950dt_microbench/stage2/README.md) | 369 组微基准拟合、39 组单卡算子测试、57 组四卡通信汇总 | [交互图表](ascend950dt_microbench/stage2/950DT.html) · [GMM](ascend950dt_microbench/stage2/gmm.csv) · [HCCL](ascend950dt_microbench/stage2/communication.csv) |
+| [跨卡 MTE 读写与带宽模型](ascend950dt_microbench/mte/README.md) | 单对端大包有效带宽约 50.25 GB/s，单卡并发访问三个对端时合计约 150.5 GB/s | [交互图表](ascend950dt_microbench/mte/950DT_MTE.html) · [饱和点](ascend950dt_microbench/mte/saturation.csv) · [预测模型](ascend950dt_microbench/mte/model.py) · [验证误差](ascend950dt_microbench/mte/errors.csv) |
+
+下载 HTML 后可在浏览器中离线查看。克隆仓库后，可在仓库根目录运行以下命令，估算 8 个 AIV 各读取 16 个 8 KiB 包时的带宽和时延。
+
+```bash
+python3 ascend950dt_microbench/mte/model.py read 8192 8 16
+```
