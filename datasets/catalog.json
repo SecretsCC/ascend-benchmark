@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "device": "Ascend950DT_9582",
+  "baseline_root": "datasets/950dt-9582",
+  "snapshot": "f06c99f7db2ca53a7c89eec00efadc43fa6b9f09",
+  "suites": {
+    "core": {
+      "title": "Cube、Vector、缓存、单卡搬运与低精度 GEMM",
+      "source": "microbench/core",
+      "cann": "9.3.0 B066",
+      "devices": [1],
+      "timing": "ACL / NPU Event，MMAD 和 SIMD 按长短循环差分",
+      "metrics": ["us", "TFLOPS", "cycles", "GB/s"],
+      "offline": ["analyze.py"]
+    },
+    "pipeline": {
+      "title": "片上带宽、双缓冲、跨核同步与资源重叠",
+      "source": "microbench/pipeline",
+      "cann": "9.3.0 B066",
+      "devices": [1],
+      "timing": "三种循环长度拟合每步斜率，标称 1.65 GHz",
+      "metrics": ["ns/step", "cycles/step", "GB/s", "B/cycle", "TB/s"],
+      "offline": ["analyze.py", "onchip.py"]
+    },
+    "mte": {
+      "title": "同机跨卡 MTE 读写、握手、饱和点和预测误差",
+      "source": "communication/mte",
+      "cann": "9.3.0 B066",
+      "devices": [2, 4],
+      "timing": "核内计时与 ACL Event 分列，单向有效载荷",
+      "metrics": ["us", "GB/s", "absolute_error_pct"],
+      "offline": ["summarize.py"]
+    },
+    "hccl": {
+      "title": "四卡 AllToAllV、路由热点和独立 GMM 重叠",
+      "source": "communication/hccl",
+      "cann": "9.3.0 B066",
+      "devices": [4],
+      "timing": "NPU Event，每轮取最慢 rank，再取七轮中位数",
+      "metrics": ["us", "MiB/rank", "GB/s/rank"],
+      "offline": ["aggregate.py", "aggregate_sizes.py"]
+    },
+    "moe_components": {
+      "title": "单卡 GMM、SwiGLU、量化与行重排",
+      "source": "operators/moe_components",
+      "cann": "9.3.0 B066",
+      "devices": [1],
+      "timing": "NPU Event，七轮中位数，每轮 20 次",
+      "metrics": ["us", "TFLOPS"],
+      "offline": ["check_samples.py"]
+    },
+    "mega_moe": {
+      "title": "四卡 MegaMoE Prefill 的 Combine 去重对照",
+      "source": "operators/mega_moe",
+      "cann": "9.3.0-beta.1",
+      "devices": [4],
+      "timing": "NPU Event，每轮取最慢 rank，再取六轮中位数",
+      "metrics": ["us", "tokens/s", "speedup", "latency_drop_pct"],
+      "offline": ["check_samples.py"]
+    }
+  }
+}

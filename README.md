@@ -1,50 +1,60 @@
-# Ascend 950DT 微架构与算子性能
+# Ascend 950DT Benchmark
 
-在 Ascend 950DT 9582 上测量 Cube、Vector 和存储通路，并对比四卡 MegaMoE Prefill 的 Combine 通信去重性能。仓库包含 Ascend C 内核、复跑脚本、原始数据和可编辑架构图。
+这个仓库为昇腾 950DT 算子开发提供可复算的性能基线。我们希望开发者和代码生成工具能用同一组证据回答三个问题：一个算子在目标形状下能跑多快，时间花在哪里，改动后是否更快且结果正确。
 
-![昇腾 950DT 9582 微架构](ascend950dt_microbench/diagram/Ascend950DT.png)
+目前已测 **Ascend 950DT 9582 的单卡和同机多卡**。可用的工具包括 MMAD 周期模型、跨卡 MTE 估时和六组离线复算。跨机、跨框、Attention 以及自动生成算子的评测流程列在[路线图](ROADMAP.md)中。
 
-[高清 PNG](ascend950dt_microbench/diagram/Ascend950DT.png) · [矢量 SVG](ascend950dt_microbench/diagram/Ascend950DT.svg) · [架构图生成代码](ascend950dt_microbench/diagram/draw.py)
+[开发指南](CONTRIBUTING.md) · [数据目录与版本](datasets/README.md) · [算子候选清单](operators/coverage.csv) · [旧路径对照](datasets/legacy_paths.csv)
 
-## 单卡微基准
+## 第一次使用
 
-测试设备有 32 个 Cube 核和 64 个 Vector 核，使用 CANN 9.3.0。下表是 8192 × 8192 × 8192 矩阵乘的实测结果，输出为 BF16，输入预处理不计时。
-
-| 数据类型 | 时延（μs） | 吞吐（TFLOPS） |
-|---|---:|---:|
-| BF16 | 2553.37 | 430.61 |
-| FP8 E4M3 | 1300.17 | 845.67 |
-| FP8 E5M2 | 1300.21 | 845.64 |
-| MXFP8 E4M3 | 1284.44 | 856.02 |
-| MXFP4 E2M1 | 652.65 | 1684.70 |
-
-[分析报告与 MMAD 周期模型](ascend950dt_microbench/REPORT.md) · [复测步骤](ascend950dt_microbench/README.md) · [性能曲线](ascend950dt_microbench/overview.png) · [GEMM 数据](ascend950dt_microbench/quant.csv)
-
-### 片上搬运带宽
-
-[单核、配对组和全卡带宽表](ascend950dt_microbench/stage2/README.md#片上搬运带宽) · [每周期有效字节数与拟合时间](ascend950dt_microbench/stage2/onchip.csv) · [离线交互图表](ascend950dt_microbench/stage2/950DT.html#onchip)
-
-在单个 AIC 配对组中，两个 AIV 同时向 L1 的不同地址写入时合计约 **256 B/cycle**，反向从 L1 向两个 UB 搬运时合计约 **128 B/cycle**。表中分别给出单组和 32 组并行时的实测结果。
-
-## 四卡 MegaMoE Prefill
-
-CANN 9.3.0-beta.1，EP=4，隐藏维度 4096，中间维度 1024，64 个专家，Top‑8。每卡 2048、4096、8192 个 token 时，开启 Combine 去重后算子时延分别降低 **29.94%、33.37%、39.61%**。Dispatch 由算子自动决策，结果仅适用于本次合成路由和测试配置。
-
-[四卡测试说明](megamoe_4p_prefill/README.md) · [原始时延](megamoe_4p_prefill/measurements/raw.csv) · [汇总与精度](megamoe_4p_prefill/measurements/summary.csv)
-
-两套用例分别在各自的目录下执行 `bash run.sh --check-only` 检查空闲设备，执行 `bash run.sh` 复测。运行前请按对应说明加载 CANN 和 Python 环境。
-
-## 单卡流水与跨卡通信补测
-
-两组补测使用 CANN 9.3.0 B066。单卡微基准、HCCL 通信和直接 MTE 搬运各自独立计时，不能直接将其加速比套用于上面的 MegaMoE 整算子。
-
-| 专题 | 测量结果 | 数据与工具 |
-|---|---|---|
-| [Cube、Vector 与 MegaMoE 分阶段测试](ascend950dt_microbench/stage2/README.md) | 369 组微基准拟合、39 组单卡算子测试、57 组四卡通信汇总 | [交互图表](ascend950dt_microbench/stage2/950DT.html) · [GMM](ascend950dt_microbench/stage2/gmm.csv) · [HCCL](ascend950dt_microbench/stage2/communication.csv) |
-| [跨卡 MTE 读写与带宽模型](ascend950dt_microbench/mte/README.md) | 单对端大包有效带宽约 50.25 GB/s，单卡并发访问三个对端时合计约 150.5 GB/s | [交互图表](ascend950dt_microbench/mte/950DT_MTE.html) · [饱和点](ascend950dt_microbench/mte/saturation.csv) · [预测模型](ascend950dt_microbench/mte/model.py) · [验证误差](ascend950dt_microbench/mte/errors.csv) |
-
-下载 HTML 后可在浏览器中离线查看。克隆仓库后，可在仓库根目录运行以下命令，估算 8 个 AIV 各读取 16 个 8 KiB 包时的带宽和时延。
+在仓库根目录执行。只需 Python 3.9+ 标准库，以下命令不会访问 NPU。
 
 ```bash
-python3 ascend950dt_microbench/mte/model.py read 8192 8 16
+python3 bench.py list
+python3 bench.py verify
+python3 bench.py reproduce pipeline
+python3 communication/mte/model.py read 8192 8 16
 ```
+
+第三条命令从原始计时复算 369 组拟合和九条片上搬运通路，第四条估算 8 个 AIV 各读 16 个 8 KiB 包的耗时。用 `python3 bench.py reproduce` 核对全部六组。加 `--keep` 将副本和结果保存在 `runs/`。
+
+## 按问题找实验
+
+| 你要判断什么 | 测试与方法 | 数据入口 |
+|---|---|---|
+| Cube 小块为何达不到峰值？Vector 需要多少独立指令链？ | [core · 指令、缓存与 GEMM](microbench/core/README.md) | [MMAD 留出验证](datasets/950dt-9582/core/derived/cube_summary.csv) · [完整报告](microbench/core/REPORT.md) |
+| 双缓冲能否隐藏搬运？单个配对组每周期能搬多少字节？ | [pipeline · 片上带宽与同步](microbench/pipeline/README.md#片上搬运带宽) | [单组和全卡对照](datasets/950dt-9582/pipeline/derived/onchip.csv) |
+| 访问远端 GM 需要多少个 AIV？ | [mte · 同机直接读写](communication/mte/README.md) | [饱和点](datasets/950dt-9582/mte/derived/saturation.csv) · [预测误差](datasets/950dt-9582/mte/derived/errors.csv) |
+| 路由热点如何影响最慢 rank？ | [hccl · 四卡 AllToAllV](communication/hccl/README.md) | [通信与计算重叠](datasets/950dt-9582/hccl/derived/communication.csv) |
+| 专家行数、激活和量化各自如何影响耗时？ | [moe_components · 单卡分阶段](operators/moe_components/README.md) | [GMM](datasets/950dt-9582/moe_components/raw/gmm.csv) · [激活与重排](datasets/950dt-9582/moe_components/raw/components.csv) |
+| Combine 去重能否降低融合算子时延？ | [mega_moe · 四卡 Prefill](operators/mega_moe/README.md) | [分卡计时](datasets/950dt-9582/mega_moe/raw/raw.csv) · [时延与精度](datasets/950dt-9582/mega_moe/derived/summary.csv) |
+
+下载 [片上流水与 HCCL 图表](microbench/pipeline/950DT.html) 和 [MTE 带宽图表](communication/mte/950DT_MTE.html) 后可离线交互。真实设备复测见表内各组说明，先确认目标设备、CANN 版本和测试范围。
+
+## 从测量到优化的例子
+
+**先看形状，再比较低精度吞吐。** 同一组随机 ±1 输入、BF16 输出、不计输入预处理的 8192³ GEMM 如下。换成 1024³ 后，MXFP4 只有 136.43 TFLOPS，低于 BF16 的 229.48 TFLOPS。[原始七轮计时](datasets/950dt-9582/core/raw/quant.csv)
+
+| 精度 | BF16 | FP8 E4M3 | FP8 E5M2 | MXFP8 E4M3 | MXFP4 E2M1 |
+|---|---:|---:|---:|---:|---:|
+| 时延（µs） | 2553.37 | 1300.17 | 1300.21 | 1284.44 | 652.65 |
+| 吞吐（TFLOPS） | 430.61 | 845.67 | 845.64 | 856.02 | 1684.70 |
+
+**双 AIV 并行写入 L1 值得优先验证。** 在单个配对组里，两路 UB 向 L1 不同地址搬运时合计约 256 B/cycle，反向合计约 128 B/cycle。设计 GMM1 → 激活 → GMM2 时，可以先比较两种回写方案，再测实际激活、同步与尾块的成本。该测量没有包含激活计算。
+
+**区分链路和集合通信。** 同机 MTE 大包搬运到单个对端时，有效带宽约 50.25 GB/s。一张卡并发访问三个对端时合计约 150.5 GB/s。两项都是单向有效载荷，不能直接用作四卡全互发的带宽。
+
+**通信优化要看最忙的 rank。** 在四卡 HCCL 的 8192 token 档，随机和热点路由的平均跨卡发送量均约 383 MiB，最忙卡的发送量从 385 MiB 增至 850 MiB，时延从 3.00 ms 增至 6.09 ms。若只记录均值，就会漏掉这次退化。
+
+**最终收益以同一环境的融合算子对照为准。** 四卡 MegaMoE 使用 CANN 9.3.0-beta.1，合成 Top-8 路由下，每卡 2048、4096、8192 token 的去重时延降幅分别为 29.94%、33.37%、39.61%。独立 HCCL 测试使用另一台机器和 CANN 9.3.0 B066，不能从整算子时延中直接扣除。
+
+## 硬件速查
+
+![950DT 9582 架构与片上带宽](visualization/architecture/Ascend950DT.png)
+
+[矢量图](visualization/architecture/Ascend950DT.svg) · [生成代码](visualization/architecture/draw.py) · [设备实测](datasets/950dt-9582/core/evidence/device.txt) · [平台字段](datasets/950dt-9582/core/evidence/platform.txt) · [性能曲线](microbench/core/overview.png)
+
+## 如何参与
+
+先选一个能改变优化决策的问题，例如“当 M 从 32 增加到 33，尾块对 GMM 有多大影响”。按[贡献指南](CONTRIBUTING.md)定义对照组、输入、精度和计时方法，保留原始样本和未参与调优的形状。新测试在 `microbench/`、`communication/` 或 `operators/` 下按对象命名，已发布的基线单独存放在 `datasets/`。
