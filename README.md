@@ -29,6 +29,8 @@ python3 communication/mte/model.py read 8192 8 16
 | 路由热点如何影响最慢 rank？ | [hccl · 四卡 AllToAllV](communication/hccl/README.md) | [通信与计算重叠](datasets/950dt-9582/hccl/derived/communication.csv) |
 | 专家行数、激活和量化各自如何影响耗时？ | [moe_components · 单卡分阶段](operators/moe_components/README.md) | [GMM](datasets/950dt-9582/moe_components/raw/gmm.csv) · [激活与重排](datasets/950dt-9582/moe_components/raw/components.csv) |
 | 专家行数怎样影响 GMM？多大载荷能接近流式带宽上限？ | [moe_projection · 单卡形状对照](operators/moe_projection/README.md) | [23 个先导结果](operators/moe_projection/REPORT.md) · [搬运曲线](datasets/950dt-9582/moe_projection/derived/bandwidth.svg) |
+| 在专家分块边界多一行的时间代价是多少？ | [moe_tail · 行数边界](operators/moe_tail/README.md) | [两次独立采集对比](operators/moe_tail/REPORT.md) |
+| 同卡 MTE2、MTE3 与 Copy 各要多大载荷？ | [gm_bandwidth · 三条通路](microbench/gm_bandwidth/README.md) | [带宽爬坡与回落](microbench/gm_bandwidth/REPORT.md) · [离散阈值](datasets/950dt-9582/gm_bandwidth/derived/plateau.csv) |
 | Combine 去重能否降低融合算子时延？ | [mega_moe · 四卡 Prefill](operators/mega_moe/README.md) | [分卡计时](datasets/950dt-9582/mega_moe/raw/raw.csv) · [时延与精度](datasets/950dt-9582/mega_moe/derived/summary.csv) |
 
 下载 [片上流水与 HCCL 图表](microbench/pipeline/950DT.html) 和 [MTE 带宽图表](communication/mte/950DT_MTE.html) 后可离线交互。真实设备复测见表内各组说明，先确认目标设备、CANN 版本和测试范围。
@@ -43,6 +45,10 @@ python3 communication/mte/model.py read 8192 8 16
 | 吞吐（TFLOPS） | 430.61 | 845.67 | 845.64 | 856.02 | 1684.70 |
 
 **双 AIV 并行写入 L1 值得优先验证。** 在单个配对组里，两路 UB 向 L1 不同地址搬运时合计约 256 B/cycle，反向合计约 128 B/cycle。设计 GMM1 → 激活 → GMM2 时，可以先比较两种回写方案，再测实际激活、同步与尾块的成本。该测量没有包含激活计算。
+
+**按专家有效行数选择 GMM。** 在 48 个均匀分组的 MXFP8 测试中，每专家从 16 行到 32 行，两段投影时间合计只增加约 1.8%。从 32 行到 33 行，合计增加约 0.48%。比较生成的算子时应保留有效行数、填充行数和分组分布。[正反顺序复测](operators/moe_tail/REPORT.md)
+
+**同卡 Copy 的带宽随载荷会有回落。** 64 AIV、32 KiB 分块时，首轮 52 MiB 首次达到样本平台的 95%，448 MiB 却回落到约 92%。估算特定形状的搬运成本时可以优先查询[实测曲线](microbench/gm_bandwidth/REPORT.md)，并区分单读、单写和同时读写。
 
 **区分链路和集合通信。** 同机 MTE 大包搬运到单个对端时，有效带宽约 50.25 GB/s。一张卡并发访问三个对端时合计约 150.5 GB/s。两项都是单向有效载荷，不能直接用作四卡全互发的带宽。
 

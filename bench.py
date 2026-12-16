@@ -80,6 +80,7 @@ def compare_table(baseline, result):
 def reproduce(key, work):
     stage(key, work)
     baseline = DATA / key
+    # Recorded launch scripts are hash inputs only. prepare always stages the current version.
     for name in SUITES[key].get('evidence_inputs', []):
         shutil.copy2(baseline / 'evidence' / name, work / name)
     for src in (baseline / 'raw').glob('*.csv'):

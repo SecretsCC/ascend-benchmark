@@ -39,7 +39,10 @@ class LayoutTests(unittest.TestCase):
                 for file in bench.SUITES[name].get('inputs', []):
                     self.assertTrue((work / file).is_file())
                 for file in bench.SUITES[name].get('evidence_inputs', []):
-                    self.assertFalse((work / file).exists())
+                    # An earlier device runner may also be archived for byte verification.
+                    if (work / file).exists():
+                        self.assertEqual((work / file).read_bytes(),
+                                         (bench.ROOT / bench.SUITES[name]['source'] / file).read_bytes())
                 if name in ('core', 'pipeline', 'moe_components'):
                     self.assertTrue((work / 'idle.py').is_file())
                     self.assertTrue((work / 'env.sh').is_file())

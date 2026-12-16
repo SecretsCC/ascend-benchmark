@@ -68,6 +68,26 @@
       "inputs": ["pilot.json"],
       "evidence_inputs": ["build.txt", "device.txt", "occupancy.jsonl", "raw.sha256", "sources.sha256"],
       "offline": ["anchor.py", "analyze.py", "derive.py", "plot_bandwidth.py"]
+    },
+    "moe_tail": {
+      "title": "单卡 MXFP8 GMM 每专家行数边界与正反顺序复测",
+      "source": "operators/moe_tail",
+      "cann": "9.3.0 B066",
+      "devices": [1],
+      "timing": "每形状正反两次，各 7 轮，每轮 20 次，NPU Event",
+      "metrics": ["us", "TFLOPS", "per_row_change_pct", "sweep_delta_pct"],
+      "evidence_inputs": ["build.txt", "device.txt", "occupancy.jsonl", "raw.sha256", "sources.sha256", "checked_run.sh"],
+      "offline": ["analyze.py"]
+    },
+    "gm_bandwidth": {
+      "title": "单卡 GM 轮换地址 Copy、MTE2 单读与 MTE3 单写爬坡",
+      "source": "microbench/gm_bandwidth",
+      "cann": "9.3.0 B066",
+      "devices": [1],
+      "timing": "64 AIV，32 KiB 分块，七轮独立载荷顺序，ACL Event",
+      "metrics": ["us", "GB/s", "D50_MiB", "D90_MiB", "D95_MiB"],
+      "evidence_inputs": ["build.txt", "device.txt", "occupancy.jsonl", "raw.sha256", "sources.sha256", "checked_run.sh", "confirm_device.txt", "confirm_build.txt", "confirm_occupancy.jsonl", "confirm_raw.sha256", "confirm_sources.sha256", "confirm_checked_run.sh"],
+      "offline": ["analyze.py", "plot.py"]
     }
   }
 }

@@ -1,0 +1,79 @@
+2026-12-16 18:20:51 initial idle
+2026-12-16 18:20:56 probe idle
+model=Ascend950DT_9582
+physical_id=6
+NPU_ARCH=3510
+WARP_SIZE=32
+CUBE_CORE_NUM=32
+VECTOR_CORE_NUM=64
+UBUF_PER_VECTOR_CORE=221184
+TOTAL_GLOBAL_MEM_SIZE=98515812352
+L2_CACHE_SIZE=134217728
+MAX_THREAD_PER_VECTOR_CORE=2048
+	Aicore Freq(MHZ)               : 1650
+	Aicore Count                   : 32
+stack 2.12.0+cpu 2.12.0.post2 Ascend950DT_9582
+gate_up_packed_15 362.8733 us 10560 checked
+gate_up_packed_16 362.8874 us 11616 checked
+gate_up_packed_17 364.5374 us 11616 checked
+down_15 176.4562 us 10560 checked
+down_16 176.447 us 11616 checked
+down_17 176.53 us 11616 checked
+ascending 16 checked 6
+stack 2.12.0+cpu 2.12.0.post2 Ascend950DT_9582
+gate_up_packed_31 368.3545 us 12672 checked
+gate_up_packed_32 369.0067 us 12672 checked
+gate_up_packed_33 371.293 us 13728 checked
+down_31 179.6515 us 12672 checked
+down_32 180.1193 us 12672 checked
+down_33 180.9188 us 13728 checked
+ascending 32 checked 6
+stack 2.12.0+cpu 2.12.0.post2 Ascend950DT_9582
+gate_up_packed_63 396.3498 us 15840 checked
+gate_up_packed_64 400.2646 us 16896 checked
+gate_up_packed_65 398.3998 us 16896 checked
+down_63 199.7498 us 15840 checked
+down_64 197.0522 us 16896 checked
+down_65 196.813 us 16896 checked
+ascending 64 checked 6
+stack 2.12.0+cpu 2.12.0.post2 Ascend950DT_9582
+gate_up_packed_127 482.8889 us 19008 checked
+gate_up_packed_128 484.018 us 17952 checked
+gate_up_packed_129 484.3642 us 19008 checked
+down_127 250.6109 us 19008 checked
+down_128 251.0787 us 17952 checked
+down_129 251.5538 us 19008 checked
+ascending 128 checked 6
+stack 2.12.0+cpu 2.12.0.post2 Ascend950DT_9582
+gate_up_packed_129 484.1836 us 19008 checked
+gate_up_packed_128 484.0729 us 17952 checked
+gate_up_packed_127 483.4891 us 19008 checked
+down_129 251.5845 us 19008 checked
+down_128 250.9202 us 17952 checked
+down_127 250.3852 us 19008 checked
+descending 128 checked 6
+stack 2.12.0+cpu 2.12.0.post2 Ascend950DT_9582
+gate_up_packed_65 400.0236 us 16896 checked
+gate_up_packed_64 399.3998 us 16896 checked
+gate_up_packed_63 394.7146 us 15840 checked
+down_65 197.0938 us 16896 checked
+down_64 196.6269 us 16896 checked
+down_63 195.6695 us 15840 checked
+descending 64 checked 6
+stack 2.12.0+cpu 2.12.0.post2 Ascend950DT_9582
+gate_up_packed_33 371.1402 us 13728 checked
+gate_up_packed_32 368.8716 us 12672 checked
+gate_up_packed_31 368.9569 us 12672 checked
+down_33 180.0578 us 13728 checked
+down_32 179.8337 us 12672 checked
+down_31 179.4328 us 12672 checked
+descending 32 checked 6
+stack 2.12.0+cpu 2.12.0.post2 Ascend950DT_9582
+gate_up_packed_17 364.7446 us 11616 checked
+gate_up_packed_16 362.7843 us 11616 checked
+gate_up_packed_15 362.4429 us 10560 checked
+down_17 176.6948 us 11616 checked
+down_16 176.3081 us 11616 checked
+down_15 176.354 us 10560 checked
+descending 16 checked 6
+2026-12-16 18:24:32 after idle
