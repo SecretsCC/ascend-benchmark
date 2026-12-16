@@ -1,7 +1,14 @@
+import csv
 from html import escape
 from pathlib import Path
 d=Path(__file__).parent
-W,H=2000,1460
+W,H=2000,1870
+with (d.parent / 'stage2' / 'onchip.csv').open(encoding='utf-8') as f:
+    bw = {r['op']: r for r in csv.DictReader(f)}
+
+def metric(op, key='single_B_per_cycle', digits=2):
+    return f'{float(bw[op][key]):.{digits}f}'
+
 o=[]
 put=o.append
 ink='#102D44';sub='#476079';muted='#557088';border='#CFDFE9';paper='#F5F8FB'
@@ -129,6 +136,7 @@ for yy,n in [(561,'L0A'),(653,'L0B')]:
     flow(1019,yy,1081)
 ln(659,607,748,607,wire,3)
 chip(749,607,'MTE1',108)
+mid(749,695,metric('load_ab', digits=0)+' B/cycle',18,amber,700)
 box(1081,522,330,170,teal,r=12)
 tile(1106,548,11)
 txt(1166,565,'Cube  /  MMAD',26,white,700)
@@ -152,8 +160,8 @@ path('M532 692 V927','#FAFCFE',11,'')
 path('M532 692 V927',vio,3.8,'both','cv')
 path('M1819 704 H1878 V800 H705 V927',vio,3.8,'end','cv')
 circle(1819,704,5,vio)
-cvlabel(532,800,142,'L1 ↔ UB')
-cvlabel(1275,800,309,'L0C → Fixpipe → UB')
+cvlabel(487,800,402,'双 AIV   L1→UB '+metric('l1_ub_both', digits=0)+'  /  UB→L1 '+metric('ub_l1_both', digits=0)+' B/cycle')
+cvlabel(1325,800,510,'L0C → Fixpipe → UB    '+metric('fix_ub', digits=0)+' B/cycle')
 # Two identical vector cores in projection
 box(310,857,86,38,teal,r=8)
 mid(353,883,'AIV',22,white,700)
@@ -201,7 +209,28 @@ for i,(t,n,k) in enumerate([('BF16','430.61',16),('FP8  E4M3','845.67',32),('MXF
     end(x+435,1283,'K₀ = '+str(k),21,'#ABD9D1',600)
     txt(x+32,1343,n,44,white if i!=3 else '#8BE6CF',700)
     end(x+435,1342,'TFLOPS',22,'#A9C4D9',600)
-txt(60,1419,'依据  /  华为《昇腾 950 NPU 架构白皮书》图 4-1、表 3-1、表 4-2  ·  CANN 9.3.0 设备查询与单卡微基准',18,sub,500)
-end(1940,1419,'逻辑数据通路示意  ·  省略部分控制与辅助单元',18,sub,500)
+# Keep the single-group measurements separate from 32-group throughput.
+sec('04',60,1432,'片上搬运带宽')
+end(1940,1432,'单组按 1 个 AIC 或其配对组计，双 AIV 为两路合计     ·     全卡为 32 组并行实测',21,sub)
+for x,ops,color in [
+    (60, ['load_a','load_b','load_ab','fix_ub','fix_ub_ack'], blue),
+    (1010, ['l1_ub_one','l1_ub_both','ub_l1_one','ub_l1_both'], teal),
+]:
+    box(x,1460,930,314,white,border,15)
+    txt(x+26,1500,'通路',21,sub,650)
+    for pos,label in [(533,'单组 GB/s'),(730,'单组 B/cycle'),(902,'全卡 TB/s')]:
+        end(x+pos,1500,label,21,sub,650)
+    ln(x+24,1518,x+906,1518)
+    for j,op in enumerate(ops):
+        y=1553+48*j
+        txt(x+26,y,bw[op]['path'],23,ink,600)
+        end(x+533,y,metric(op,'single_GBs'),24,ink,600)
+        end(x+730,y,metric(op),25,color,700)
+        end(x+902,y,metric(op,'full_TBs'),24,ink,600)
+    if x==1010:
+        ln(x+24,1718,x+906,1718)
+        txt(x+26,1749,'B/cycle 为单组每等效周期的有效字节数，按标称 1.65 GHz 折算。',20,sub)
+txt(60,1825,'依据  /  华为《昇腾 950 NPU 架构白皮书》图 4-1、表 3-1、表 4-2  ·  CANN 9.3.0 设备查询与单卡微基准',18,sub,500)
+end(1940,1825,'逻辑数据通路示意  ·  省略部分控制与辅助单元',18,sub,500)
 put('</svg>')
 (d/'Ascend950DT.svg').write_text('\n'.join(o),encoding='utf-8')

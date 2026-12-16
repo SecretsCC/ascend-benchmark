@@ -20,6 +20,12 @@
 
 [分析报告与 MMAD 周期模型](ascend950dt_microbench/REPORT.md) · [复测步骤](ascend950dt_microbench/README.md) · [性能曲线](ascend950dt_microbench/overview.png) · [GEMM 数据](ascend950dt_microbench/quant.csv)
 
+### 片上搬运带宽
+
+[单核、配对组和全卡带宽表](ascend950dt_microbench/stage2/README.md#片上搬运带宽) · [每周期有效字节数与拟合时间](ascend950dt_microbench/stage2/onchip.csv) · [离线交互图表](ascend950dt_microbench/stage2/950DT.html#onchip)
+
+在单个 AIC 配对组中，两个 AIV 同时向 L1 的不同地址写入时合计约 **256 B/cycle**，反向从 L1 向两个 UB 搬运时合计约 **128 B/cycle**。表中分别给出单组和 32 组并行时的实测结果。
+
 ## 四卡 MegaMoE Prefill
 
 CANN 9.3.0-beta.1，EP=4，隐藏维度 4096，中间维度 1024，64 个专家，Top‑8。每卡 2048、4096、8192 个 token 时，开启 Combine 去重后算子时延分别降低 **29.94%、33.37%、39.61%**。Dispatch 由算子自动决策，结果仅适用于本次合成路由和测试配置。
