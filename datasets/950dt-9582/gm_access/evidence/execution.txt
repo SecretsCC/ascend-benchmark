@@ -1,0 +1,24 @@
+2026-12-17 12:00:04 initial idle
+2026-12-17 12:00:11 probe idle
+model=Ascend950DT_9582
+physical_id=6
+NPU_ARCH=3510
+WARP_SIZE=32
+CUBE_CORE_NUM=32
+VECTOR_CORE_NUM=64
+UBUF_PER_VECTOR_CORE=221184
+TOTAL_GLOBAL_MEM_SIZE=98515812352
+L2_CACHE_SIZE=134217728
+MAX_THREAD_PER_VECTOR_CORE=2048
+	Aicore Freq(MHZ)               : 1650
+	Aicore Count                   : 32
+scale_read validated 211 points
+scale_copy validated 211 points
+scale_write validated 211 points
+layout_read validated 92 points
+layout_copy validated 122 points
+layout_write validated 92 points
+repeat_read validated 48 points
+repeat_copy validated 62 points
+repeat_write validated 48 points
+2026-12-17 12:05:06 after idle

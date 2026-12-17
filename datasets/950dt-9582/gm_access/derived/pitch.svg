@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 534" width="1056" height="534" role="img" aria-labelledby="title desc">
+<title id="title">保持搬运字节数不变，改变相邻 AIV 起点间距</title>
+<desc id="desc">左右各自比较相同载荷下的两种间距，实心和空心圆分别显示首轮与复测的带宽变化。</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif">
+<text x="26.00" y="34" font-size="23" font-weight="600" text-anchor="start" fill="#203c4a">保持搬运量不变，调整相邻 AIV 起点间距</text>
+<text x="26.00" y="60" font-size="15" font-weight="400" text-anchor="start" fill="#203c4a">64 AIV   ·   32 KiB 分块   ·   带宽变化按同轮原始布局归一化</text>
+<circle cx="790.00" cy="30" r="4.1" fill="#214851" stroke="#214851" stroke-width="1.6"/>
+<text x="802.00" y="35" font-size="15" font-weight="400" text-anchor="start" fill="#203c4a">首轮 layout</text>
+<circle cx="916.00" cy="30" r="4.1" fill="#fff" stroke="#214851" stroke-width="1.6"/>
+<text x="928.00" y="35" font-size="15" font-weight="400" text-anchor="start" fill="#203c4a">复测 repeat</text>
+<text x="185.00" y="94" font-size="18" font-weight="600" text-anchor="start" fill="#203c4a">引入目标间距</text>
+<text x="185.00" y="116" font-size="14" font-weight="400" text-anchor="start" fill="#203c4a">D−2 MiB，加 32 KiB 间隙</text>
+<line x1="185.00" x2="185.00" y1="150" y2="484" stroke="#e2e9ee" stroke-width="1"/>
+<text x="185.00" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">-20%</text>
+<line x1="247.50" x2="247.50" y1="150" y2="484" stroke="#e2e9ee" stroke-width="1"/>
+<text x="247.50" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">-10%</text>
+<line x1="310.00" x2="310.00" y1="150" y2="484" stroke="#a0b1be" stroke-width="1"/>
+<text x="310.00" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">0%</text>
+<line x1="372.50" x2="372.50" y1="150" y2="484" stroke="#e2e9ee" stroke-width="1"/>
+<text x="372.50" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">10%</text>
+<line x1="435.00" x2="435.00" y1="150" y2="484" stroke="#e2e9ee" stroke-width="1"/>
+<text x="435.00" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">20%</text>
+<text x="530.00" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">首轮 / 复测</text>
+<text x="26.00" y="188" font-size="16" font-weight="600" text-anchor="start" fill="#203c4a">112 MiB</text>
+<text x="26.00" y="209" font-size="13" font-weight="400" text-anchor="start" fill="#4b6170">1792 KiB</text>
+<text x="111.00" y="173" font-size="14" font-weight="400" text-anchor="start" fill="#305ab0">单读</text>
+<line x1="310.00" x2="283.06" y1="168" y2="168" stroke="#305ab0" stroke-width="2.2"/>
+<circle cx="283.06" cy="165" r="4.1" fill="#305ab0" stroke="#305ab0" stroke-width="1.6"/>
+<circle cx="286.42" cy="171" r="4.1" fill="#fff" stroke="#305ab0" stroke-width="1.6"/>
+<text x="530.00" y="173" font-size="14" font-weight="400" text-anchor="middle" fill="#305ab0">-4.3 / -3.8%</text>
+<text x="111.00" y="196" font-size="14" font-weight="400" text-anchor="start" fill="#006c66">Copy</text>
+<line x1="310.00" x2="289.52" y1="191" y2="191" stroke="#006c66" stroke-width="2.2"/>
+<circle cx="289.52" cy="188" r="4.1" fill="#006c66" stroke="#006c66" stroke-width="1.6"/>
+<circle cx="288.27" cy="194" r="4.1" fill="#fff" stroke="#006c66" stroke-width="1.6"/>
+<text x="530.00" y="196" font-size="14" font-weight="400" text-anchor="middle" fill="#006c66">-3.3 / -3.5%</text>
+<text x="111.00" y="219" font-size="14" font-weight="400" text-anchor="start" fill="#a9581e">单写</text>
+<line x1="310.00" x2="309.09" y1="214" y2="214" stroke="#a9581e" stroke-width="2.2"/>
+<circle cx="309.09" cy="211" r="4.1" fill="#a9581e" stroke="#a9581e" stroke-width="1.6"/>
+<circle cx="306.70" cy="217" r="4.1" fill="#fff" stroke="#a9581e" stroke-width="1.6"/>
+<text x="530.00" y="219" font-size="14" font-weight="400" text-anchor="middle" fill="#a9581e">-0.1 / -0.5%</text>
+<line x1="22.00" x2="1033.00" y1="229" y2="229" stroke="#dbe4e9" stroke-width="1"/>
+<text x="26.00" y="273" font-size="16" font-weight="600" text-anchor="start" fill="#203c4a">144 MiB</text>
+<text x="26.00" y="294" font-size="13" font-weight="400" text-anchor="start" fill="#4b6170">2304 KiB</text>
+<text x="111.00" y="258" font-size="14" font-weight="400" text-anchor="start" fill="#305ab0">单读</text>
+<line x1="310.00" x2="225.38" y1="253" y2="253" stroke="#305ab0" stroke-width="2.2"/>
+<circle cx="225.38" cy="250" r="4.1" fill="#305ab0" stroke="#305ab0" stroke-width="1.6"/>
+<circle cx="221.98" cy="256" r="4.1" fill="#fff" stroke="#305ab0" stroke-width="1.6"/>
+<text x="530.00" y="258" font-size="14" font-weight="400" text-anchor="middle" fill="#305ab0">-13.5 / -14.1%</text>
+<text x="111.00" y="281" font-size="14" font-weight="400" text-anchor="start" fill="#006c66">Copy</text>
+<line x1="310.00" x2="250.19" y1="276" y2="276" stroke="#006c66" stroke-width="2.2"/>
+<circle cx="250.19" cy="273" r="4.1" fill="#006c66" stroke="#006c66" stroke-width="1.6"/>
+<circle cx="252.68" cy="279" r="4.1" fill="#fff" stroke="#006c66" stroke-width="1.6"/>
+<text x="530.00" y="281" font-size="14" font-weight="400" text-anchor="middle" fill="#006c66">-9.6 / -9.2%</text>
+<text x="111.00" y="304" font-size="14" font-weight="400" text-anchor="start" fill="#a9581e">单写</text>
+<line x1="310.00" x2="299.20" y1="299" y2="299" stroke="#a9581e" stroke-width="2.2"/>
+<circle cx="299.20" cy="296" r="4.1" fill="#a9581e" stroke="#a9581e" stroke-width="1.6"/>
+<circle cx="303.00" cy="302" r="4.1" fill="#fff" stroke="#a9581e" stroke-width="1.6"/>
+<text x="530.00" y="304" font-size="14" font-weight="400" text-anchor="middle" fill="#a9581e">-1.7 / -1.1%</text>
+<line x1="22.00" x2="1033.00" y1="314" y2="314" stroke="#dbe4e9" stroke-width="1"/>
+<text x="26.00" y="358" font-size="16" font-weight="600" text-anchor="start" fill="#203c4a">224 MiB</text>
+<text x="26.00" y="379" font-size="13" font-weight="400" text-anchor="start" fill="#4b6170">3584 KiB</text>
+<text x="111.00" y="343" font-size="14" font-weight="400" text-anchor="start" fill="#305ab0">单读</text>
+<line x1="310.00" x2="258.54" y1="338" y2="338" stroke="#305ab0" stroke-width="2.2"/>
+<circle cx="258.54" cy="335" r="4.1" fill="#305ab0" stroke="#305ab0" stroke-width="1.6"/>
+<circle cx="257.04" cy="341" r="4.1" fill="#fff" stroke="#305ab0" stroke-width="1.6"/>
+<text x="530.00" y="343" font-size="14" font-weight="400" text-anchor="middle" fill="#305ab0">-8.2 / -8.5%</text>
+<text x="111.00" y="366" font-size="14" font-weight="400" text-anchor="start" fill="#006c66">Copy</text>
+<line x1="310.00" x2="283.80" y1="361" y2="361" stroke="#006c66" stroke-width="2.2"/>
+<circle cx="283.80" cy="358" r="4.1" fill="#006c66" stroke="#006c66" stroke-width="1.6"/>
+<circle cx="281.68" cy="364" r="4.1" fill="#fff" stroke="#006c66" stroke-width="1.6"/>
+<text x="530.00" y="366" font-size="14" font-weight="400" text-anchor="middle" fill="#006c66">-4.2 / -4.5%</text>
+<text x="111.00" y="389" font-size="14" font-weight="400" text-anchor="start" fill="#a9581e">单写</text>
+<line x1="310.00" x2="308.58" y1="384" y2="384" stroke="#a9581e" stroke-width="2.2"/>
+<circle cx="308.58" cy="381" r="4.1" fill="#a9581e" stroke="#a9581e" stroke-width="1.6"/>
+<circle cx="309.61" cy="387" r="4.1" fill="#fff" stroke="#a9581e" stroke-width="1.6"/>
+<text x="530.00" y="389" font-size="14" font-weight="400" text-anchor="middle" fill="#a9581e">-0.2 / -0.1%</text>
+<line x1="22.00" x2="1033.00" y1="399" y2="399" stroke="#dbe4e9" stroke-width="1"/>
+<text x="26.00" y="443" font-size="16" font-weight="600" text-anchor="start" fill="#203c4a">448 MiB</text>
+<text x="26.00" y="464" font-size="13" font-weight="400" text-anchor="start" fill="#4b6170">7168 KiB</text>
+<text x="111.00" y="428" font-size="14" font-weight="400" text-anchor="start" fill="#305ab0">单读</text>
+<line x1="310.00" x2="309.14" y1="423" y2="423" stroke="#305ab0" stroke-width="2.2"/>
+<circle cx="309.14" cy="420" r="4.1" fill="#305ab0" stroke="#305ab0" stroke-width="1.6"/>
+<circle cx="311.95" cy="426" r="4.1" fill="#fff" stroke="#305ab0" stroke-width="1.6"/>
+<text x="530.00" y="428" font-size="14" font-weight="400" text-anchor="middle" fill="#305ab0">-0.1 / +0.3%</text>
+<text x="111.00" y="451" font-size="14" font-weight="400" text-anchor="start" fill="#006c66">Copy</text>
+<line x1="310.00" x2="316.66" y1="446" y2="446" stroke="#006c66" stroke-width="2.2"/>
+<circle cx="316.66" cy="443" r="4.1" fill="#006c66" stroke="#006c66" stroke-width="1.6"/>
+<circle cx="317.62" cy="449" r="4.1" fill="#fff" stroke="#006c66" stroke-width="1.6"/>
+<text x="530.00" y="451" font-size="14" font-weight="400" text-anchor="middle" fill="#006c66">+1.1 / +1.2%</text>
+<text x="111.00" y="474" font-size="14" font-weight="400" text-anchor="start" fill="#a9581e">单写</text>
+<line x1="310.00" x2="300.20" y1="469" y2="469" stroke="#a9581e" stroke-width="2.2"/>
+<circle cx="300.20" cy="466" r="4.1" fill="#a9581e" stroke="#a9581e" stroke-width="1.6"/>
+<circle cx="301.00" cy="472" r="4.1" fill="#fff" stroke="#a9581e" stroke-width="1.6"/>
+<text x="530.00" y="474" font-size="14" font-weight="400" text-anchor="middle" fill="#a9581e">-1.6 / -1.4%</text>
+<line x1="22.00" x2="1033.00" y1="484" y2="484" stroke="#dbe4e9" stroke-width="1"/>
+<text x="622.00" y="94" font-size="18" font-weight="600" text-anchor="start" fill="#203c4a">避开目标间距</text>
+<text x="622.00" y="116" font-size="14" font-weight="400" text-anchor="start" fill="#203c4a">D MiB，加 32 KiB 间隙</text>
+<line x1="622.00" x2="622.00" y1="150" y2="484" stroke="#e2e9ee" stroke-width="1"/>
+<text x="622.00" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">-20%</text>
+<line x1="684.50" x2="684.50" y1="150" y2="484" stroke="#e2e9ee" stroke-width="1"/>
+<text x="684.50" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">-10%</text>
+<line x1="747.00" x2="747.00" y1="150" y2="484" stroke="#a0b1be" stroke-width="1"/>
+<text x="747.00" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">0%</text>
+<line x1="809.50" x2="809.50" y1="150" y2="484" stroke="#e2e9ee" stroke-width="1"/>
+<text x="809.50" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">10%</text>
+<line x1="872.00" x2="872.00" y1="150" y2="484" stroke="#e2e9ee" stroke-width="1"/>
+<text x="872.00" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">20%</text>
+<text x="967.00" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#203c4a">首轮 / 复测</text>
+<line x1="747.00" x2="776.24" y1="168" y2="168" stroke="#305ab0" stroke-width="2.2"/>
+<circle cx="776.24" cy="165" r="4.1" fill="#305ab0" stroke="#305ab0" stroke-width="1.6"/>
+<circle cx="774.25" cy="171" r="4.1" fill="#fff" stroke="#305ab0" stroke-width="1.6"/>
+<text x="967.00" y="173" font-size="14" font-weight="400" text-anchor="middle" fill="#305ab0">+4.7 / +4.4%</text>
+<line x1="747.00" x2="767.55" y1="191" y2="191" stroke="#006c66" stroke-width="2.2"/>
+<circle cx="767.55" cy="188" r="4.1" fill="#006c66" stroke="#006c66" stroke-width="1.6"/>
+<circle cx="766.35" cy="194" r="4.1" fill="#fff" stroke="#006c66" stroke-width="1.6"/>
+<text x="967.00" y="196" font-size="14" font-weight="400" text-anchor="middle" fill="#006c66">+3.3 / +3.1%</text>
+<line x1="747.00" x2="739.29" y1="214" y2="214" stroke="#a9581e" stroke-width="2.2"/>
+<circle cx="739.29" cy="211" r="4.1" fill="#a9581e" stroke="#a9581e" stroke-width="1.6"/>
+<circle cx="739.56" cy="217" r="4.1" fill="#fff" stroke="#a9581e" stroke-width="1.6"/>
+<text x="967.00" y="219" font-size="14" font-weight="400" text-anchor="middle" fill="#a9581e">-1.2 / -1.2%</text>
+<line x1="22.00" x2="1033.00" y1="229" y2="229" stroke="#dbe4e9" stroke-width="1"/>
+<line x1="747.00" x2="857.93" y1="253" y2="253" stroke="#305ab0" stroke-width="2.2"/>
+<circle cx="857.93" cy="250" r="4.1" fill="#305ab0" stroke="#305ab0" stroke-width="1.6"/>
+<circle cx="852.71" cy="256" r="4.1" fill="#fff" stroke="#305ab0" stroke-width="1.6"/>
+<text x="967.00" y="258" font-size="14" font-weight="400" text-anchor="middle" fill="#305ab0">+17.7 / +16.9%</text>
+<line x1="747.00" x2="816.81" y1="276" y2="276" stroke="#006c66" stroke-width="2.2"/>
+<circle cx="816.81" cy="273" r="4.1" fill="#006c66" stroke="#006c66" stroke-width="1.6"/>
+<circle cx="815.08" cy="279" r="4.1" fill="#fff" stroke="#006c66" stroke-width="1.6"/>
+<text x="967.00" y="281" font-size="14" font-weight="400" text-anchor="middle" fill="#006c66">+11.2 / +10.9%</text>
+<line x1="747.00" x2="755.54" y1="299" y2="299" stroke="#a9581e" stroke-width="2.2"/>
+<circle cx="755.54" cy="296" r="4.1" fill="#a9581e" stroke="#a9581e" stroke-width="1.6"/>
+<circle cx="756.00" cy="302" r="4.1" fill="#fff" stroke="#a9581e" stroke-width="1.6"/>
+<text x="967.00" y="304" font-size="14" font-weight="400" text-anchor="middle" fill="#a9581e">+1.4 / +1.4%</text>
+<line x1="22.00" x2="1033.00" y1="314" y2="314" stroke="#dbe4e9" stroke-width="1"/>
+<line x1="747.00" x2="801.41" y1="338" y2="338" stroke="#305ab0" stroke-width="2.2"/>
+<circle cx="801.41" cy="335" r="4.1" fill="#305ab0" stroke="#305ab0" stroke-width="1.6"/>
+<circle cx="802.36" cy="341" r="4.1" fill="#fff" stroke="#305ab0" stroke-width="1.6"/>
+<text x="967.00" y="343" font-size="14" font-weight="400" text-anchor="middle" fill="#305ab0">+8.7 / +8.9%</text>
+<line x1="747.00" x2="773.72" y1="361" y2="361" stroke="#006c66" stroke-width="2.2"/>
+<circle cx="773.72" cy="358" r="4.1" fill="#006c66" stroke="#006c66" stroke-width="1.6"/>
+<circle cx="773.36" cy="364" r="4.1" fill="#fff" stroke="#006c66" stroke-width="1.6"/>
+<text x="967.00" y="366" font-size="14" font-weight="400" text-anchor="middle" fill="#006c66">+4.3 / +4.2%</text>
+<line x1="747.00" x2="747.69" y1="384" y2="384" stroke="#a9581e" stroke-width="2.2"/>
+<circle cx="747.69" cy="381" r="4.1" fill="#a9581e" stroke="#a9581e" stroke-width="1.6"/>
+<circle cx="746.44" cy="387" r="4.1" fill="#fff" stroke="#a9581e" stroke-width="1.6"/>
+<text x="967.00" y="389" font-size="14" font-weight="400" text-anchor="middle" fill="#a9581e">+0.1 / -0.1%</text>
+<line x1="22.00" x2="1033.00" y1="399" y2="399" stroke="#dbe4e9" stroke-width="1"/>
+<line x1="747.00" x2="795.10" y1="423" y2="423" stroke="#305ab0" stroke-width="2.2"/>
+<circle cx="795.10" cy="420" r="4.1" fill="#305ab0" stroke="#305ab0" stroke-width="1.6"/>
+<circle cx="796.41" cy="426" r="4.1" fill="#fff" stroke="#305ab0" stroke-width="1.6"/>
+<text x="967.00" y="428" font-size="14" font-weight="400" text-anchor="middle" fill="#305ab0">+7.7 / +7.9%</text>
+<line x1="747.00" x2="789.87" y1="446" y2="446" stroke="#006c66" stroke-width="2.2"/>
+<circle cx="789.87" cy="443" r="4.1" fill="#006c66" stroke="#006c66" stroke-width="1.6"/>
+<circle cx="790.44" cy="449" r="4.1" fill="#fff" stroke="#006c66" stroke-width="1.6"/>
+<text x="967.00" y="451" font-size="14" font-weight="400" text-anchor="middle" fill="#006c66">+6.9 / +7.0%</text>
+<line x1="747.00" x2="767.48" y1="469" y2="469" stroke="#a9581e" stroke-width="2.2"/>
+<circle cx="767.48" cy="466" r="4.1" fill="#a9581e" stroke="#a9581e" stroke-width="1.6"/>
+<circle cx="767.35" cy="472" r="4.1" fill="#fff" stroke="#a9581e" stroke-width="1.6"/>
+<text x="967.00" y="474" font-size="14" font-weight="400" text-anchor="middle" fill="#a9581e">+3.3 / +3.3%</text>
+<line x1="22.00" x2="1033.00" y1="484" y2="484" stroke="#dbe4e9" stroke-width="1"/>
+<text x="26.00" y="141" font-size="13" font-weight="400" text-anchor="start" fill="#203c4a">D / 目标间距</text>
+<text x="26.00" y="519" font-size="14" font-weight="400" text-anchor="start" fill="#203c4a">左侧固定 D−2 MiB，右侧固定 D。每一列只比较相同字节数。正值表示带宽上升。</text>
+</g></svg>

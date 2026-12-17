@@ -1,0 +1,1 @@
+../../operators/moe_projection/setup.sh

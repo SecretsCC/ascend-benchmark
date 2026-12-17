@@ -12,6 +12,8 @@
 | moe_projection | [专家投影与搬运](950dt-9582/moe_projection/) | 1 卡，B066 | 5 个回归点、6 个 BF16 投影、6 个 MXFP8 GMM 和 6 个轮换 Copy 点 |
 | moe_tail | [GMM 行数边界](950dt-9582/moe_tail/) | 1 卡，B066 | 24 项 MXFP8 GMM 的正反两轮采集及跨边界时延 |
 | gm_bandwidth | [单卡搬运](950dt-9582/gm_bandwidth/) | 1 卡，B066 | 轮换地址 Copy 与 MTE 单向读写的时延、离散爬坡阈值与平台判定 |
+| moe_routing | [专家行数分布](950dt-9582/moe_routing/) | 1 卡，B066 | 48 组 MXFP8 投影及总行数不变时的热点和空组对照 |
+| gm_access | [地址布局与并行度](950dt-9582/gm_access/) | 1 卡，B066 | 核数、分块、整体平移、分片间距与交错访问的三方向对照及复测 |
 | mega_moe | [MegaMoE](950dt-9582/mega_moe/) | 同机 4 卡，9.3.0-beta.1 | 六轮时延、吞吐、加速比与降幅。精度和路由统计仅保留采集值 |
 
 单卡流水、HCCL 和 MoE 组件来自同一轮补测，共用[设备记录](950dt-9582/pipeline/evidence/device.txt)、[设备检查](950dt-9582/pipeline/evidence/idle_checks.txt)和[拓扑](950dt-9582/hccl/evidence/topology.txt)。四卡融合算子使用另一台机器。跨环境的独立测试可用来选择候选方案，不能拼成一次调用的时间线。

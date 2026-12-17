@@ -88,6 +88,26 @@
       "metrics": ["us", "GB/s", "D50_MiB", "D90_MiB", "D95_MiB"],
       "evidence_inputs": ["build.txt", "device.txt", "occupancy.jsonl", "raw.sha256", "sources.sha256", "checked_run.sh", "confirm_device.txt", "confirm_build.txt", "confirm_occupancy.jsonl", "confirm_raw.sha256", "confirm_sources.sha256", "confirm_checked_run.sh"],
       "offline": ["analyze.py", "plot.py"]
+    },
+    "moe_routing": {
+      "title": "固定总路由行数下的热点、非均匀和空专家 GMM",
+      "source": "operators/moe_routing",
+      "cann": "9.3.0 B066",
+      "devices": [1],
+      "timing": "每个投影 3 档行数、8 种分布打乱顺序，各 7 轮 NPU Event",
+      "metrics": ["us", "TFLOPS", "vs_uniform_pct", "vs_reference_pct"],
+      "evidence_inputs": ["build.txt", "device.txt", "occupancy.jsonl", "raw.sha256", "sources.sha256"],
+      "offline": ["analyze.py"]
+    },
+    "gm_access": {
+      "title": "单卡搬运核数、分块、核间距与交错访问",
+      "source": "microbench/gm_access",
+      "cann": "9.3.0 B066",
+      "devices": [1],
+      "timing": "ACL Event，七轮随机载荷顺序，原始布局与独立分配复测",
+      "metrics": ["us", "GB/s", "GB/s/AIV", "delta_pct"],
+      "evidence_inputs": ["build.txt", "device.txt", "occupancy.jsonl", "raw.sha256", "sources.sha256"],
+      "offline": ["analyze.py", "plot.py"]
     }
   }
 }
