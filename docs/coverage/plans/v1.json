@@ -1,0 +1,8193 @@
+{
+  "schema": "single-host-design-v1",
+  "status": "proposal_only",
+  "base_commit": "88e904f8de3a8d5597ff684e6cf69f098367fde3",
+  "device_target": "Ascend950DT_9582",
+  "build": "V100R001C13B066",
+  "torch": "2.12.0+cpu",
+  "torch_npu": "2.12.0.post2",
+  "seed": 9501216,
+  "timing": {
+    "qualify": "match_archived_protocol",
+    "single": "see companion plan by group",
+    "peer_matrix": "device and ACL Event separately",
+    "collective": "median of per-round max rank batch means",
+    "jitter": "per-call, per-rank npu events"
+  },
+  "summary": {
+    "counts": {
+      "R0": 5,
+      "S1": 90,
+      "S2": 24,
+      "S3": 24,
+      "S4": 40,
+      "S5": 24,
+      "M1": 224,
+      "M2": 36,
+      "M3": 8
+    },
+    "total": 475,
+    "single_card_including_controls": 207,
+    "holdout": 22
+  },
+  "pilot_ids": [
+    "R0-001",
+    "R0-002",
+    "R0-003",
+    "R0-004",
+    "R0-005",
+    "S1-021",
+    "S1-022",
+    "S1-024",
+    "S1-025",
+    "S1-026",
+    "S1-028",
+    "S3-005",
+    "S3-006",
+    "S3-017",
+    "S3-018"
+  ],
+  "cases": [
+    {
+      "id": "R0-001",
+      "group": "R0",
+      "phase": "qualify",
+      "reference": "datasets/950dt-9582/core/raw/quant.csv",
+      "role": "control",
+      "params": {
+        "operation": "bf16_mm",
+        "metric": "TFLOPS",
+        "archived": 430.6126711855491,
+        "M": 8192,
+        "K": 8192,
+        "N": 8192
+      }
+    },
+    {
+      "id": "R0-002",
+      "group": "R0",
+      "phase": "qualify",
+      "reference": "datasets/950dt-9582/pipeline/derived/onchip.csv",
+      "role": "control",
+      "params": {
+        "operation": "ub_l1_both",
+        "metric": "B/cycle",
+        "archived": 256.043374809866,
+        "groups": 1,
+        "each_aiv_bytes": 32768
+      }
+    },
+    {
+      "id": "R0-003",
+      "group": "R0",
+      "phase": "qualify",
+      "reference": "datasets/950dt-9582/pipeline/derived/onchip.csv",
+      "role": "control",
+      "params": {
+        "operation": "l1_ub_both",
+        "metric": "B/cycle",
+        "archived": 128.03147174982473,
+        "groups": 1,
+        "each_aiv_bytes": 32768
+      }
+    },
+    {
+      "id": "R0-004",
+      "group": "R0",
+      "phase": "qualify",
+      "reference": "datasets/950dt-9582/pipeline/derived/mxpipe_fit.csv",
+      "role": "control",
+      "params": {
+        "operation": "mxfp4_double",
+        "metric": "cycles/step",
+        "archived": 181.52298283342628,
+        "cores": 32,
+        "M": 128,
+        "N": 128,
+        "K": 128
+      }
+    },
+    {
+      "id": "R0-005",
+      "group": "R0",
+      "phase": "qualify",
+      "reference": "datasets/950dt-9582/pipeline/derived/mxpipe_fit.csv",
+      "role": "control",
+      "params": {
+        "operation": "mxfp4_double",
+        "metric": "cycles/step",
+        "archived": 258.5607377092633,
+        "cores": 32,
+        "M": 128,
+        "N": 128,
+        "K": 256
+      }
+    },
+    {
+      "id": "S1-001",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 1,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-002",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 1,
+        "K": 4096,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 8
+      }
+    },
+    {
+      "id": "S1-003",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 2,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-004",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 4,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-005",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 8,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-006",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 15,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-007",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 16,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-008",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 16,
+        "K": 4096,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 8
+      }
+    },
+    {
+      "id": "S1-009",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 17,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-010",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 31,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-011",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 32,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-012",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 33,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-013",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 63,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-014",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 64,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-015",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 65,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-016",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 96,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-017",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 127,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-018",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 128,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-019",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 128,
+        "K": 4096,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 8
+      }
+    },
+    {
+      "id": "S1-020",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 129,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-021",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 159,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-022",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 160,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-023",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 160,
+        "K": 4096,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 8
+      }
+    },
+    {
+      "id": "S1-024",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 161,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-025",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 191,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-026",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 192,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-027",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 192,
+        "K": 4096,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 8
+      }
+    },
+    {
+      "id": "S1-028",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 193,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-029",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 256,
+        "K": 4096,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-030",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 256,
+        "K": 4096,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 8
+      }
+    },
+    {
+      "id": "S1-031",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 1,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-032",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 1,
+        "K": 4096,
+        "N": 2048,
+        "weights": "ring",
+        "weight_count": 16
+      }
+    },
+    {
+      "id": "S1-033",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 2,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-034",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 4,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-035",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 8,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-036",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 15,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-037",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 16,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-038",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 16,
+        "K": 4096,
+        "N": 2048,
+        "weights": "ring",
+        "weight_count": 16
+      }
+    },
+    {
+      "id": "S1-039",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 17,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-040",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 31,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-041",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 32,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-042",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 33,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-043",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 63,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-044",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 64,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-045",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 65,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-046",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 96,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-047",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 127,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-048",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 128,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-049",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 128,
+        "K": 4096,
+        "N": 2048,
+        "weights": "ring",
+        "weight_count": 16
+      }
+    },
+    {
+      "id": "S1-050",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 129,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-051",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 159,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-052",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 160,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-053",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 160,
+        "K": 4096,
+        "N": 2048,
+        "weights": "ring",
+        "weight_count": 16
+      }
+    },
+    {
+      "id": "S1-054",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 161,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-055",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 191,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-056",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 192,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-057",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 192,
+        "K": 4096,
+        "N": 2048,
+        "weights": "ring",
+        "weight_count": 16
+      }
+    },
+    {
+      "id": "S1-058",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 193,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-059",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 256,
+        "K": 4096,
+        "N": 2048,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-060",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 256,
+        "K": 4096,
+        "N": 2048,
+        "weights": "ring",
+        "weight_count": 16
+      }
+    },
+    {
+      "id": "S1-061",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 1,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-062",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 1,
+        "K": 1024,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 32
+      }
+    },
+    {
+      "id": "S1-063",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 2,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-064",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 4,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-065",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 8,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-066",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 15,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-067",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 16,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-068",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 16,
+        "K": 1024,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 32
+      }
+    },
+    {
+      "id": "S1-069",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 17,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-070",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 31,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-071",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 32,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-072",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 33,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-073",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 63,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-074",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 64,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-075",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 65,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-076",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 96,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-077",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 127,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-078",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 128,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-079",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 128,
+        "K": 1024,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 32
+      }
+    },
+    {
+      "id": "S1-080",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "holdout",
+      "params": {
+        "dtype": "bf16",
+        "M": 129,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-081",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 159,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-082",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 160,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-083",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 160,
+        "K": 1024,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 32
+      }
+    },
+    {
+      "id": "S1-084",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 161,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-085",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 191,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-086",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 192,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-087",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 192,
+        "K": 1024,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 32
+      }
+    },
+    {
+      "id": "S1-088",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 193,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-089",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 256,
+        "K": 1024,
+        "N": 4096,
+        "weights": "same",
+        "weight_count": 1
+      }
+    },
+    {
+      "id": "S1-090",
+      "group": "S1",
+      "phase": "single",
+      "reference": "microbench/core/sweep.py",
+      "role": "screen",
+      "params": {
+        "dtype": "bf16",
+        "M": 256,
+        "K": 1024,
+        "N": 4096,
+        "weights": "ring",
+        "weight_count": 32
+      }
+    },
+    {
+      "id": "S2-001",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 15,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-002",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 16,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-003",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 17,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-004",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 31,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-005",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 32,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-006",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "holdout",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 33,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-007",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 15,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S2-008",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 16,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S2-009",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 17,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S2-010",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 31,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S2-011",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 32,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S2-012",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "holdout",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 16,
+        "logical_tiles": 33,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S2-013",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 31,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-014",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 32,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-015",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 33,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-016",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 63,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-017",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 64,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-018",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "holdout",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 65,
+        "mmad_per_tile": 1
+      }
+    },
+    {
+      "id": "S2-019",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 31,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S2-020",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 32,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S2-021",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 33,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S2-022",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 63,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S2-023",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "screen",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 64,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S2-024",
+      "group": "S2",
+      "phase": "single",
+      "reference": "microbench/pipeline/pipebench.asc",
+      "role": "holdout",
+      "params": {
+        "dtype": "fp16",
+        "accum": "fp32",
+        "tile_mnk": [
+          128,
+          128,
+          128
+        ],
+        "aic": 32,
+        "logical_tiles": 65,
+        "mmad_per_tile": 16
+      }
+    },
+    {
+      "id": "S3-001",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 1,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 8192,
+        "bytes_per_active_aiv": 8192
+      }
+    },
+    {
+      "id": "S3-002",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 1,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 8192,
+        "bytes_per_active_aiv": 4096
+      }
+    },
+    {
+      "id": "S3-003",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 1,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 32768,
+        "bytes_per_active_aiv": 32768
+      }
+    },
+    {
+      "id": "S3-004",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 1,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 32768,
+        "bytes_per_active_aiv": 16384
+      }
+    },
+    {
+      "id": "S3-005",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 1,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 65536,
+        "bytes_per_active_aiv": 65536
+      }
+    },
+    {
+      "id": "S3-006",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 1,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 65536,
+        "bytes_per_active_aiv": 32768
+      }
+    },
+    {
+      "id": "S3-007",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 32,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 8192,
+        "bytes_per_active_aiv": 8192
+      }
+    },
+    {
+      "id": "S3-008",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 32,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 8192,
+        "bytes_per_active_aiv": 4096
+      }
+    },
+    {
+      "id": "S3-009",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 32,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 32768,
+        "bytes_per_active_aiv": 32768
+      }
+    },
+    {
+      "id": "S3-010",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 32,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 32768,
+        "bytes_per_active_aiv": 16384
+      }
+    },
+    {
+      "id": "S3-011",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 32,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 65536,
+        "bytes_per_active_aiv": 65536
+      }
+    },
+    {
+      "id": "S3-012",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "l1_to_ub",
+        "aic_groups": 32,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 65536,
+        "bytes_per_active_aiv": 32768
+      }
+    },
+    {
+      "id": "S3-013",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 1,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 8192,
+        "bytes_per_active_aiv": 8192
+      }
+    },
+    {
+      "id": "S3-014",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 1,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 8192,
+        "bytes_per_active_aiv": 4096
+      }
+    },
+    {
+      "id": "S3-015",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 1,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 32768,
+        "bytes_per_active_aiv": 32768
+      }
+    },
+    {
+      "id": "S3-016",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 1,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 32768,
+        "bytes_per_active_aiv": 16384
+      }
+    },
+    {
+      "id": "S3-017",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 1,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 65536,
+        "bytes_per_active_aiv": 65536
+      }
+    },
+    {
+      "id": "S3-018",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 1,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 65536,
+        "bytes_per_active_aiv": 32768
+      }
+    },
+    {
+      "id": "S3-019",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 32,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 8192,
+        "bytes_per_active_aiv": 8192
+      }
+    },
+    {
+      "id": "S3-020",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 32,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 8192,
+        "bytes_per_active_aiv": 4096
+      }
+    },
+    {
+      "id": "S3-021",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 32,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 32768,
+        "bytes_per_active_aiv": 32768
+      }
+    },
+    {
+      "id": "S3-022",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 32,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 32768,
+        "bytes_per_active_aiv": 16384
+      }
+    },
+    {
+      "id": "S3-023",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 32,
+        "active_aiv_per_group": 1,
+        "bytes_per_group": 65536,
+        "bytes_per_active_aiv": 65536
+      }
+    },
+    {
+      "id": "S3-024",
+      "group": "S3",
+      "phase": "single",
+      "reference": "microbench/pipeline/bridge.asc",
+      "role": "screen",
+      "params": {
+        "direction": "ub_to_l1",
+        "aic_groups": 32,
+        "active_aiv_per_group": 2,
+        "bytes_per_group": 65536,
+        "bytes_per_active_aiv": 32768
+      }
+    },
+    {
+      "id": "S4-001",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 0.5,
+        "mode": "transfer_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-002",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 0.5,
+        "mode": "compute_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-003",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 0.5,
+        "mode": "serial",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-004",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 0.5,
+        "mode": "independent",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-005",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 0.5,
+        "mode": "dependent_double",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-006",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 512,
+        "mode": "transfer_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-007",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 512,
+        "mode": "compute_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-008",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 512,
+        "mode": "serial",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-009",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 512,
+        "mode": "independent",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-010",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 512,
+        "mode": "dependent_double",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-011",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 2.0,
+        "mode": "transfer_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-012",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 2.0,
+        "mode": "compute_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-013",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 2.0,
+        "mode": "serial",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-014",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 2.0,
+        "mode": "independent",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-015",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 2.0,
+        "mode": "dependent_double",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-016",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 512,
+        "mode": "transfer_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-017",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 512,
+        "mode": "compute_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-018",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 512,
+        "mode": "serial",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-019",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 512,
+        "mode": "independent",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-020",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "mte2_vadd",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 512,
+        "mode": "dependent_double",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-021",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 0.5,
+        "mode": "transfer_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-022",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 0.5,
+        "mode": "compute_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-023",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 0.5,
+        "mode": "serial",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-024",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 0.5,
+        "mode": "independent",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-025",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 0.5,
+        "mode": "dependent_double",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-026",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 512,
+        "mode": "transfer_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-027",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 512,
+        "mode": "compute_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-028",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 512,
+        "mode": "serial",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-029",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 512,
+        "mode": "independent",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-030",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 8192,
+        "working_set_mib": 512,
+        "mode": "dependent_double",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-031",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 2.0,
+        "mode": "transfer_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-032",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 2.0,
+        "mode": "compute_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-033",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 2.0,
+        "mode": "serial",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-034",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 2.0,
+        "mode": "independent",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-035",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 2.0,
+        "mode": "dependent_double",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-036",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 512,
+        "mode": "transfer_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-037",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 512,
+        "mode": "compute_only",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-038",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 512,
+        "mode": "serial",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-039",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 512,
+        "mode": "independent",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S4-040",
+      "group": "S4",
+      "phase": "single",
+      "reference": "microbench/pipeline/duplex.asc",
+      "role": "screen",
+      "params": {
+        "link": "vadd_mte3",
+        "dtype": "fp32",
+        "aiv": 64,
+        "bytes_per_aiv": 32768,
+        "working_set_mib": 512,
+        "mode": "dependent_double",
+        "vector_passes": 4
+      }
+    },
+    {
+      "id": "S5-001",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 256,
+        "K": 4096,
+        "N": 2048,
+        "profile": "uniform",
+        "rows_by_expert": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "id": "S5-002",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 256,
+        "K": 4096,
+        "N": 2048,
+        "profile": "tail",
+        "rows_by_expert": [
+          15,
+          17,
+          15,
+          17,
+          15,
+          17,
+          15,
+          17,
+          15,
+          17,
+          15,
+          17,
+          15,
+          17,
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "id": "S5-003",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "holdout",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 256,
+        "K": 4096,
+        "N": 2048,
+        "profile": "empty4",
+        "rows_by_expert": [
+          0,
+          0,
+          0,
+          0,
+          22,
+          22,
+          22,
+          22,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "id": "S5-004",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 256,
+        "K": 4096,
+        "N": 2048,
+        "profile": "hot",
+        "rows_by_expert": [
+          64,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          12,
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "id": "S5-005",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 2048,
+        "K": 4096,
+        "N": 2048,
+        "profile": "uniform",
+        "rows_by_expert": [
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "id": "S5-006",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 2048,
+        "K": 4096,
+        "N": 2048,
+        "profile": "tail",
+        "rows_by_expert": [
+          127,
+          129,
+          127,
+          129,
+          127,
+          129,
+          127,
+          129,
+          127,
+          129,
+          127,
+          129,
+          127,
+          129,
+          127,
+          129
+        ]
+      }
+    },
+    {
+      "id": "S5-007",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "holdout",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 2048,
+        "K": 4096,
+        "N": 2048,
+        "profile": "empty4",
+        "rows_by_expert": [
+          0,
+          0,
+          0,
+          0,
+          171,
+          171,
+          171,
+          171,
+          171,
+          171,
+          171,
+          171,
+          170,
+          170,
+          170,
+          170
+        ]
+      }
+    },
+    {
+      "id": "S5-008",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 2048,
+        "K": 4096,
+        "N": 2048,
+        "profile": "hot",
+        "rows_by_expert": [
+          512,
+          103,
+          103,
+          103,
+          103,
+          103,
+          103,
+          102,
+          102,
+          102,
+          102,
+          102,
+          102,
+          102,
+          102,
+          102
+        ]
+      }
+    },
+    {
+      "id": "S5-009",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 16384,
+        "K": 4096,
+        "N": 2048,
+        "profile": "uniform",
+        "rows_by_expert": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "S5-010",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 16384,
+        "K": 4096,
+        "N": 2048,
+        "profile": "tail",
+        "rows_by_expert": [
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025
+        ]
+      }
+    },
+    {
+      "id": "S5-011",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "holdout",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 16384,
+        "K": 4096,
+        "N": 2048,
+        "profile": "empty4",
+        "rows_by_expert": [
+          0,
+          0,
+          0,
+          0,
+          1366,
+          1366,
+          1366,
+          1366,
+          1365,
+          1365,
+          1365,
+          1365,
+          1365,
+          1365,
+          1365,
+          1365
+        ]
+      }
+    },
+    {
+      "id": "S5-012",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn1",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 16384,
+        "K": 4096,
+        "N": 2048,
+        "profile": "hot",
+        "rows_by_expert": [
+          4096,
+          820,
+          820,
+          820,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819
+        ]
+      }
+    },
+    {
+      "id": "S5-013",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 256,
+        "K": 1024,
+        "N": 4096,
+        "profile": "uniform",
+        "rows_by_expert": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "id": "S5-014",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 256,
+        "K": 1024,
+        "N": 4096,
+        "profile": "tail",
+        "rows_by_expert": [
+          15,
+          17,
+          15,
+          17,
+          15,
+          17,
+          15,
+          17,
+          15,
+          17,
+          15,
+          17,
+          15,
+          17,
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "id": "S5-015",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "holdout",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 256,
+        "K": 1024,
+        "N": 4096,
+        "profile": "empty4",
+        "rows_by_expert": [
+          0,
+          0,
+          0,
+          0,
+          22,
+          22,
+          22,
+          22,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "id": "S5-016",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 256,
+        "K": 1024,
+        "N": 4096,
+        "profile": "hot",
+        "rows_by_expert": [
+          64,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          12,
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "id": "S5-017",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 2048,
+        "K": 1024,
+        "N": 4096,
+        "profile": "uniform",
+        "rows_by_expert": [
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128
+        ]
+      }
+    },
+    {
+      "id": "S5-018",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 2048,
+        "K": 1024,
+        "N": 4096,
+        "profile": "tail",
+        "rows_by_expert": [
+          127,
+          129,
+          127,
+          129,
+          127,
+          129,
+          127,
+          129,
+          127,
+          129,
+          127,
+          129,
+          127,
+          129,
+          127,
+          129
+        ]
+      }
+    },
+    {
+      "id": "S5-019",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "holdout",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 2048,
+        "K": 1024,
+        "N": 4096,
+        "profile": "empty4",
+        "rows_by_expert": [
+          0,
+          0,
+          0,
+          0,
+          171,
+          171,
+          171,
+          171,
+          171,
+          171,
+          171,
+          171,
+          170,
+          170,
+          170,
+          170
+        ]
+      }
+    },
+    {
+      "id": "S5-020",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 2048,
+        "K": 1024,
+        "N": 4096,
+        "profile": "hot",
+        "rows_by_expert": [
+          512,
+          103,
+          103,
+          103,
+          103,
+          103,
+          103,
+          102,
+          102,
+          102,
+          102,
+          102,
+          102,
+          102,
+          102,
+          102
+        ]
+      }
+    },
+    {
+      "id": "S5-021",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 16384,
+        "K": 1024,
+        "N": 4096,
+        "profile": "uniform",
+        "rows_by_expert": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "S5-022",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 16384,
+        "K": 1024,
+        "N": 4096,
+        "profile": "tail",
+        "rows_by_expert": [
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025,
+          1023,
+          1025
+        ]
+      }
+    },
+    {
+      "id": "S5-023",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "holdout",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 16384,
+        "K": 1024,
+        "N": 4096,
+        "profile": "empty4",
+        "rows_by_expert": [
+          0,
+          0,
+          0,
+          0,
+          1366,
+          1366,
+          1366,
+          1366,
+          1365,
+          1365,
+          1365,
+          1365,
+          1365,
+          1365,
+          1365,
+          1365
+        ]
+      }
+    },
+    {
+      "id": "S5-024",
+      "group": "S5",
+      "phase": "single",
+      "reference": "operators/moe_components/app.py",
+      "role": "screen",
+      "params": {
+        "layer": "ffn2",
+        "dtype": "mxfp8_e5m2",
+        "out": "bf16",
+        "total_rows": 16384,
+        "K": 1024,
+        "N": 4096,
+        "profile": "hot",
+        "rows_by_expert": [
+          4096,
+          820,
+          820,
+          820,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819,
+          819
+        ]
+      }
+    },
+    {
+      "id": "M1-001",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-002",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-003",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-004",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-005",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-006",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-007",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-008",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-009",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-010",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-011",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-012",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-013",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-014",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-015",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-016",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-017",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-018",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-019",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-020",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-021",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-022",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-023",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-024",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-025",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-026",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-027",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-028",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 0,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-029",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-030",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-031",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-032",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-033",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-034",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-035",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-036",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-037",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-038",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-039",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-040",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-041",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-042",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-043",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-044",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-045",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-046",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-047",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-048",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-049",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-050",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-051",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-052",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-053",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-054",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-055",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-056",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 1,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-057",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-058",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-059",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-060",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-061",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-062",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-063",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-064",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-065",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-066",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-067",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-068",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-069",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-070",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-071",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-072",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-073",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-074",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-075",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-076",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-077",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-078",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-079",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-080",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-081",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-082",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-083",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-084",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 2,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-085",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-086",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-087",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-088",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-089",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-090",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-091",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-092",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-093",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-094",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-095",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-096",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-097",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-098",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-099",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-100",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-101",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-102",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-103",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-104",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-105",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-106",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-107",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-108",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-109",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-110",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-111",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-112",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 3,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-113",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-114",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-115",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-116",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-117",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-118",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-119",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-120",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-121",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-122",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-123",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-124",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-125",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-126",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-127",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-128",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-129",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-130",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-131",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-132",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-133",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-134",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-135",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-136",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-137",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-138",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-139",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-140",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 4,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-141",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-142",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-143",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-144",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-145",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-146",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-147",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-148",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-149",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-150",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-151",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-152",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-153",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-154",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-155",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-156",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-157",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-158",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-159",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-160",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-161",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-162",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-163",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-164",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-165",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-166",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-167",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-168",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 5,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-169",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-170",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-171",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-172",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-173",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-174",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-175",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-176",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-177",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-178",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-179",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-180",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-181",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-182",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-183",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-184",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-185",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-186",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-187",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-188",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-189",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-190",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-191",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-192",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-193",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-194",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 7,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-195",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-196",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 6,
+        "peer": 7,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-197",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-198",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 0,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-199",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-200",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 0,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-201",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-202",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 1,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-203",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-204",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 1,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-205",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-206",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 2,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-207",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-208",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 2,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-209",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-210",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 3,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-211",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-212",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 3,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-213",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-214",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 4,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-215",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-216",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 4,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-217",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-218",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 5,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-219",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-220",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 5,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-221",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-222",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 6,
+        "direction": "read",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M1-223",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 1,
+        "packets_per_aiv": 1,
+        "one_way_bytes": 8192
+      }
+    },
+    {
+      "id": "M1-224",
+      "group": "M1",
+      "phase": "peer_matrix",
+      "reference": "communication/mte/ticks.asc",
+      "role": "screen",
+      "params": {
+        "initiator": 7,
+        "peer": 6,
+        "direction": "write",
+        "packet_bytes": 8192,
+        "aiv": 4,
+        "packets_per_aiv": 256,
+        "one_way_bytes": 8388608
+      }
+    },
+    {
+      "id": "M2-001",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 8,
+        "rows_per_peer": 1,
+        "offrank_send_bytes": 8192
+      }
+    },
+    {
+      "id": "M2-002",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 1024,
+        "rows_per_peer": 128,
+        "offrank_send_bytes": 1048576
+      }
+    },
+    {
+      "id": "M2-003",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 2048,
+        "rows_per_peer": 256,
+        "offrank_send_bytes": 2097152
+      }
+    },
+    {
+      "id": "M2-004",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 4096,
+        "rows_per_peer": 512,
+        "offrank_send_bytes": 4194304
+      }
+    },
+    {
+      "id": "M2-005",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 8192,
+        "rows_per_peer": 1024,
+        "offrank_send_bytes": 8388608
+      }
+    },
+    {
+      "id": "M2-006",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 16384,
+        "rows_per_peer": 2048,
+        "offrank_send_bytes": 16777216
+      }
+    },
+    {
+      "id": "M2-007",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 8,
+        "rows_per_peer": 1,
+        "offrank_send_bytes": 24576
+      }
+    },
+    {
+      "id": "M2-008",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 1024,
+        "rows_per_peer": 128,
+        "offrank_send_bytes": 3145728
+      }
+    },
+    {
+      "id": "M2-009",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 2048,
+        "rows_per_peer": 256,
+        "offrank_send_bytes": 6291456
+      }
+    },
+    {
+      "id": "M2-010",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 4096,
+        "rows_per_peer": 512,
+        "offrank_send_bytes": 12582912
+      }
+    },
+    {
+      "id": "M2-011",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 8192,
+        "rows_per_peer": 1024,
+        "offrank_send_bytes": 25165824
+      }
+    },
+    {
+      "id": "M2-012",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 16384,
+        "rows_per_peer": 2048,
+        "offrank_send_bytes": 50331648
+      }
+    },
+    {
+      "id": "M2-013",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 8,
+        "rows_per_peer": 1,
+        "offrank_send_bytes": 8192
+      }
+    },
+    {
+      "id": "M2-014",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 1024,
+        "rows_per_peer": 128,
+        "offrank_send_bytes": 1048576
+      }
+    },
+    {
+      "id": "M2-015",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 2048,
+        "rows_per_peer": 256,
+        "offrank_send_bytes": 2097152
+      }
+    },
+    {
+      "id": "M2-016",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 4096,
+        "rows_per_peer": 512,
+        "offrank_send_bytes": 4194304
+      }
+    },
+    {
+      "id": "M2-017",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 8192,
+        "rows_per_peer": 1024,
+        "offrank_send_bytes": 8388608
+      }
+    },
+    {
+      "id": "M2-018",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 16384,
+        "rows_per_peer": 2048,
+        "offrank_send_bytes": 16777216
+      }
+    },
+    {
+      "id": "M2-019",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "full",
+        "per_peer_kib": 8,
+        "rows_per_peer": 1,
+        "offrank_send_bytes": 24576
+      }
+    },
+    {
+      "id": "M2-020",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "full",
+        "per_peer_kib": 1024,
+        "rows_per_peer": 128,
+        "offrank_send_bytes": 3145728
+      }
+    },
+    {
+      "id": "M2-021",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "full",
+        "per_peer_kib": 2048,
+        "rows_per_peer": 256,
+        "offrank_send_bytes": 6291456
+      }
+    },
+    {
+      "id": "M2-022",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "full",
+        "per_peer_kib": 4096,
+        "rows_per_peer": 512,
+        "offrank_send_bytes": 12582912
+      }
+    },
+    {
+      "id": "M2-023",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "full",
+        "per_peer_kib": 8192,
+        "rows_per_peer": 1024,
+        "offrank_send_bytes": 25165824
+      }
+    },
+    {
+      "id": "M2-024",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "full",
+        "per_peer_kib": 16384,
+        "rows_per_peer": 2048,
+        "offrank_send_bytes": 50331648
+      }
+    },
+    {
+      "id": "M2-025",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 8,
+        "rows_per_peer": 1,
+        "offrank_send_bytes": 8192
+      }
+    },
+    {
+      "id": "M2-026",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 1024,
+        "rows_per_peer": 128,
+        "offrank_send_bytes": 1048576
+      }
+    },
+    {
+      "id": "M2-027",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 2048,
+        "rows_per_peer": 256,
+        "offrank_send_bytes": 2097152
+      }
+    },
+    {
+      "id": "M2-028",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 4096,
+        "rows_per_peer": 512,
+        "offrank_send_bytes": 4194304
+      }
+    },
+    {
+      "id": "M2-029",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 8192,
+        "rows_per_peer": 1024,
+        "offrank_send_bytes": 8388608
+      }
+    },
+    {
+      "id": "M2-030",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 16384,
+        "rows_per_peer": 2048,
+        "offrank_send_bytes": 16777216
+      }
+    },
+    {
+      "id": "M2-031",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 8,
+        "rows_per_peer": 1,
+        "offrank_send_bytes": 57344
+      }
+    },
+    {
+      "id": "M2-032",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 1024,
+        "rows_per_peer": 128,
+        "offrank_send_bytes": 7340032
+      }
+    },
+    {
+      "id": "M2-033",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 2048,
+        "rows_per_peer": 256,
+        "offrank_send_bytes": 14680064
+      }
+    },
+    {
+      "id": "M2-034",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 4096,
+        "rows_per_peer": 512,
+        "offrank_send_bytes": 29360128
+      }
+    },
+    {
+      "id": "M2-035",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 8192,
+        "rows_per_peer": 1024,
+        "offrank_send_bytes": 58720256
+      }
+    },
+    {
+      "id": "M2-036",
+      "group": "M2",
+      "phase": "collective",
+      "reference": "communication/hccl/sizes.py",
+      "role": "screen",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 16384,
+        "rows_per_peer": 2048,
+        "offrank_send_bytes": 117440512
+      }
+    },
+    {
+      "id": "M3-001",
+      "group": "M3",
+      "phase": "jitter",
+      "reference": "communication/hccl/sizes.py",
+      "role": "diagnostic",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 4096,
+        "rows_per_peer": 512,
+        "individual_samples": 1000
+      }
+    },
+    {
+      "id": "M3-002",
+      "group": "M3",
+      "phase": "jitter",
+      "reference": "communication/hccl/sizes.py",
+      "role": "diagnostic",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 8192,
+        "rows_per_peer": 1024,
+        "individual_samples": 1000
+      }
+    },
+    {
+      "id": "M3-003",
+      "group": "M3",
+      "phase": "jitter",
+      "reference": "communication/hccl/sizes.py",
+      "role": "diagnostic",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 4096,
+        "rows_per_peer": 512,
+        "individual_samples": 1000
+      }
+    },
+    {
+      "id": "M3-004",
+      "group": "M3",
+      "phase": "jitter",
+      "reference": "communication/hccl/sizes.py",
+      "role": "diagnostic",
+      "params": {
+        "physical_order": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "pattern": "full",
+        "per_peer_kib": 8192,
+        "rows_per_peer": 1024,
+        "individual_samples": 1000
+      }
+    },
+    {
+      "id": "M3-005",
+      "group": "M3",
+      "phase": "jitter",
+      "reference": "communication/hccl/sizes.py",
+      "role": "diagnostic",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 4096,
+        "rows_per_peer": 512,
+        "individual_samples": 1000
+      }
+    },
+    {
+      "id": "M3-006",
+      "group": "M3",
+      "phase": "jitter",
+      "reference": "communication/hccl/sizes.py",
+      "role": "diagnostic",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "matching",
+        "per_peer_kib": 8192,
+        "rows_per_peer": 1024,
+        "individual_samples": 1000
+      }
+    },
+    {
+      "id": "M3-007",
+      "group": "M3",
+      "phase": "jitter",
+      "reference": "communication/hccl/sizes.py",
+      "role": "diagnostic",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "full",
+        "per_peer_kib": 4096,
+        "rows_per_peer": 512,
+        "individual_samples": 1000
+      }
+    },
+    {
+      "id": "M3-008",
+      "group": "M3",
+      "phase": "jitter",
+      "reference": "communication/hccl/sizes.py",
+      "role": "diagnostic",
+      "params": {
+        "physical_order": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "pattern": "full",
+        "per_peer_kib": 8192,
+        "rows_per_peer": 1024,
+        "individual_samples": 1000
+      }
+    }
+  ]
+}

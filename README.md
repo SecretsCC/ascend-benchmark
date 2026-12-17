@@ -4,7 +4,7 @@
 
 目前已测 **Ascend 950DT 9582 的单卡和同机多卡**。可用的工具包括 MMAD 周期模型、跨卡 MTE 估时和离线复算工具。跨机、跨框、Attention 以及自动生成算子的评测流程列在[路线图](ROADMAP.md)中。
 
-[开发指南](CONTRIBUTING.md) · [数据目录与版本](datasets/README.md) · [算子候选清单](operators/coverage.csv) · [旧路径对照](datasets/legacy_paths.csv)
+[开发指南](CONTRIBUTING.md) · [数据目录与版本](datasets/README.md) · [基准盘点与 V1/V2 规划覆盖](docs/coverage/README.md) · [算子候选清单](operators/coverage.csv) · [旧路径对照](datasets/legacy_paths.csv)
 
 ## 第一次使用
 
